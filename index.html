@@ -672,7 +672,8 @@ class Component extends DCLogic {
   toast(msg){clearTimeout(this._toastT);this.setState({toast:msg});this._toastT=setTimeout(()=>this.setState({toast:null}),2400)}
 
   /* exams + islands */
-  liveIslands(p){return this.D.LESSONS[p].filter(L=>L.qs.length)}
+  liveIslands(p){return this.D.LESSONS[p].filter(L=>this.isLiveL(p,L))}
+  isLiveL(p,L){return !!(L&&L.qs.length&&!(L.after==="exams"&&this.upcomingExams(p).length))}
   examOver(x){const t=this.L.today();return x.d<t||(x.d===t&&new Date().getHours()>=13)}
   upcomingExams(p){return (this.L.EXAMS[p]||[]).filter(x=>!this.examOver(x))}
   examWeek(p){const W=this.weekInfo();return (this.L.EXAMS[p]||[]).some(x=>x.d>=W.start)}
@@ -687,7 +688,7 @@ class Component extends DCLogic {
     const rank=x=>{const i=ex.findIndex(e=>e.isl.includes(x.id));return i<0?99:i};
     L.ISLES.forEach((I,ii)=>{
       const stops=ord.filter(x=>I.subs.includes(this.subjOf(p,x.id))).sort((a,b)=>rank(a)-rank(b)||ord.indexOf(a)-ord.indexOf(b));
-      const isLive=c=>c.isl&&this.lessonById(p,c.isl)&&this.lessonById(p,c.isl).qs.length;
+      const isLive=c=>c.isl&&this.isLiveL(p,this.lessonById(p,c.isl));
       let soon=rows.filter(c=>I.subs.includes(c.s)&&!isLive(c)&&c.x&&c.x>=td);
       if(!stops.length){soon=rows.filter(c=>I.subs.includes(c.s)&&!isLive(c)&&c.term==="now");if(!soon.length)soon=rows.filter(c=>I.subs.includes(c.s)&&!isLive(c)).slice(0,2)}
       if(!stops.length&&!soon.length)return;
@@ -1302,7 +1303,7 @@ class Component extends DCLogic {
     const match=c=>!q||[c.t,c.e||"",c.s,c.b,c.n].join(" ").toLowerCase().includes(q)||(c.isl&&byId(c.isl)&&byId(c.isl).title.toLowerCase().includes(q));
     const subjects=[];list.forEach(c=>{if(!subjects.includes(c.s))subjects.push(c.s)});let shown=0;
     o.subjects=subjects.map(s=>{
-      const liveL=c=>c.isl&&byId(c.isl)&&byId(c.isl).qs.length,rank=c=>(c.x&&c.x>=td?0:10)+(liveL(c)?0:({now:1,next:2,special:1,t1:3}[c.term]||4));
+      const liveL=c=>c.isl&&this.isLiveL(p,byId(c.isl)),rank=c=>(c.x&&c.x>=td?0:10)+(liveL(c)?0:({now:1,next:2,special:1,t1:3}[c.term]||4));
       const items=list.map((c,i)=>[c,i]).filter(([c])=>c.s===s&&match(c)).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]).map(x=>x[0]);if(!items.length)return null;
       const live=items.filter(liveL).length;
       return {key:s,ic:L.SUBJ_ICON[s]||"📘",h:s,count:live?live+" live":"coming soon",items:items.map((c,i)=>{shown++;const Lx=liveL(c)?byId(c.isl):null;let chip="",chipBg="",chipInk="#3A2600";
