@@ -121,7 +121,12 @@
         <button onClick="{{ matchBack }}" aria-label="Back to map" style="border:0;cursor:pointer;flex:none;width:44px;height:44px;border-radius:16px;display:grid;place-items:center;background:var(--opt);color:var(--optInk);font:700 18px/1 Fredoka,sans-serif">✕</button>
         <span style="font:600 20px/1.2 Fredoka,sans-serif;color:var(--ink)">Match the words</span>
       </div>
-      <p style="margin:0;font:700 14px/1.4 Nunito,sans-serif;color:var(--soft)">Tap a Hindi word, then its English meaning.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <sc-for list="{{ mTags }}" as="g" hint-placeholder-count="8">
+          <button onClick="{{ g.tap }}" style="border:0;cursor:pointer;padding:7px 11px;border-radius:999px;font:800 13px/1.1 Nunito,sans-serif;{{ g.st }}">{{ g.t }}</button>
+        </sc-for>
+      </div>
+      <p style="margin:0;font:700 14px/1.4 Nunito,sans-serif;color:var(--soft)">Tap a Hindi word, then its English meaning. {{ mProg }}</p>
       <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
         <div style="display:flex;flex-direction:column;gap:10px">
           <sc-for list="{{ mL }}" as="m" hint-placeholder-count="6">
@@ -158,7 +163,7 @@
         <p style="margin:0;font:600 22px/1.3 Fredoka,sans-serif;color:var(--ink);text-wrap:pretty">{{ qtext }}</p>
         <sc-if value="{{ hasWords }}">
         <div style="display:flex;flex-direction:column;gap:8px">
-          <span style="font:800 12px/1.2 Nunito,sans-serif;color:var(--soft)">👆 Tap a word to see its meaning</span>
+          <span style="font:800 12px/1.2 Nunito,sans-serif;color:var(--soft)">👆 Tap a word to see its meaning (free, no points lost)</span>
           <div style="display:flex;flex-wrap:wrap;gap:8px">
             <sc-for list="{{ wordChips }}" as="w" hint-placeholder-count="3">
               <button onClick="{{ w.tap }}" style="border:0;cursor:pointer;padding:8px 12px;border-radius:999px;background:var(--hint);color:var(--hintInk);font:800 15px/1.2 Nunito,sans-serif">{{ w.h }}</button>
@@ -702,18 +707,30 @@ class Component extends DCLogic {
   goPick(){this.setScreen("pick")}
   goMap(){this.setScreen("map")}
   goBoard(){const W=this.weekInfo(),ds=this.dadStatus(W);this.fetchBoard();this.setScreen("board",ds.old?{dadStepsIn:ds.steps?String(ds.steps):"",dadTargetIn:String(ds.L.target)}:{dadStepsIn:ds.avg?String(ds.avg):"",dadTargetIn:String(ds.tgtAvg)})}
-  wordsIn(text){return (this.D.WORDS||[]).filter(w=>text.indexOf(w.h)>=0)}
-  showWord(w){const S=this.state,Q=S.round[S.qi];if(!Q)return;const up={wordOn:{k:Q.q,h:w.h,e:w.e}};if(!S.attempted&&!S.hintUsed&&!S.nextOn)up.hintUsed=true;this.setState(up)}
-  goMatch(){const all=(this.D.WORDS||[]).slice(),W=this.L.shuffle(all).slice(0,6);this.setScreen("match",{match:{pairs:W,left:this.L.shuffle(W.map((w,i)=>i)),right:this.L.shuffle(W.map((w,i)=>i)),sel:null,won:{},msg:""}})}
+  wNorm(s){return s.replace(/़/g,"").replace(/[क़-य़]/g,ch=>({"क़":"क","ख़":"ख","ग़":"ग","ज़":"ज","ड़":"ड","ढ़":"ढ","फ़":"फ","य़":"य"})[ch])}
+  wordsIn(text){const p=this.state.player;if(p!=="p1"||!text)return [];this._wc=this._wc||{};if(this._wc[text])return this._wc[text];
+    if(!this._wre){const D="ऀ-ॿ";this._wre=(this.D.WORDS||[]).map(w=>({w,re:new RegExp("(^|[^"+D+"])"+this.wNorm(w.h).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?=[^"+D+"]|$)")}))}
+    const t=this.wNorm(text),hits=[];for(const x of this._wre){const m=x.re.exec(t);if(m)hits.push([m.index+m[1].length,-this.wNorm(x.w.h).length,x.w])}
+    hits.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const out=[],used=[];for(const [i,l,w] of hits){if(used.some(([s,e])=>i>=s&&i<e))continue;used.push([i,i-l]);out.push(w);if(out.length>=10)break}
+    return this._wc[text]=out}
+  showWord(w){const S=this.state,Q=S.round[S.qi];if(!Q)return;this.setState({wordOn:{k:Q.q,h:w.h,e:w.e}})}
+  wTags(){return [["","All"],["1","Ch 1"],["2","Ch 2"],["3","Ch 3"],["4","Ch 4"],["5","Ch 5"],["6","Ch 6"],["7","Ch 7"],["8","Ch 8"],["9","Ch 9"],["10","Ch 10"],["कोश","Book words"],["शीट","Sheets"],["व्या","Grammar"],["मु","मुहावरे"]]}
+  wLearned(){return this.load("ab_words_"+this.state.player,{})}
+  goMatch(tag){tag=tag||"";const all=(this.D.WORDS||[]).filter(w=>!tag||w.c===tag),lr=this.wLearned(),sh=a=>this.L.shuffle(a.slice());
+    const pool=sh(all.filter(w=>!lr[w.h])).concat(sh(all.filter(w=>lr[w.h]))),W=[],H={},E={};
+    for(const w of pool){if(W.length>=6)break;if(H[w.h]||E[w.e.toLowerCase()])continue;H[w.h]=1;E[w.e.toLowerCase()]=1;W.push(w)}
+    this.setScreen("match",{match:{tag,pairs:W,left:this.L.shuffle(W.map((w,i)=>i)),right:this.L.shuffle(W.map((w,i)=>i)),sel:null,won:{},bad:{},msg:""}})}
   matchTap(side,i){const M=this.state.match;if(!M)return;if(M.won[i]!==undefined)return;
     if(side==="l"){this.setState({match:Object.assign({},M,{sel:i,msg:""})});return}
     if(M.sel===null||M.sel===undefined){this.setState({match:Object.assign({},M,{msg:"Tap a Hindi word first"})});return}
-    if(M.sel===i){const won=Object.assign({},M.won,{[i]:true});this.setState({match:Object.assign({},M,{won,sel:null,msg:"Yes! "+M.pairs[i].h+" = "+M.pairs[i].e})});return}
-    this.setState({match:Object.assign({},M,{sel:null,msg:"Not that one, try again"})})}
-  matchVals(){const M=this.state.match;if(!M)return {};const sel=M.sel;
-    const mL=M.left.map(i=>({i,t:M.pairs[i].h,tap:()=>this.matchTap("l",i),st:M.won[i]?"opacity:.35;":(sel===i?"background:var(--hint);":"background:var(--opt);")+"color:var(--optInk);"}));
-    const mR=M.right.map(i=>({i,t:M.pairs[i].e,tap:()=>this.matchTap("r",i),st:M.won[i]?"opacity:.35;":"background:var(--opt);"+"color:var(--optInk);"}));
-    const n=Object.keys(M.won).length;return {mL,mR,mMsg:M.msg,mDone:n===M.pairs.length,matchAgain:()=>this.goMatch()}}
+    if(M.sel===i){const won=Object.assign({},M.won,{[i]:true}),w=M.pairs[i];if(!M.bad[i]){const lr=this.wLearned();lr[w.h]=1;this.store("ab_words_"+this.state.player,lr)}
+      this.setState({match:Object.assign({},M,{won,sel:null,msg:"Yes! "+w.h+" = "+w.e})});return}
+    const bad=Object.assign({},M.bad,{[M.sel]:true});this.setState({match:Object.assign({},M,{bad,sel:null,msg:"Not that one, try again"})})}
+  matchVals(){const M=this.state.match;if(!M)return {};const sel=M.sel,lr=this.wLearned(),all=(this.D.WORDS||[]).filter(w=>!M.tag||w.c===M.tag),got=all.filter(w=>lr[w.h]).length;
+    const mL=M.left.map(i=>({i,t:M.pairs[i].h,tap:()=>this.matchTap("l",i),st:M.won[i]?"opacity:.35;":(sel===i?"background:var(--hint);color:var(--hintInk);":"background:var(--opt);color:var(--optInk);")}));
+    const mR=M.right.map(i=>({i,t:M.pairs[i].e,tap:()=>this.matchTap("r",i),st:M.won[i]?"opacity:.35;":"background:var(--opt);color:var(--optInk);"}));
+    const mTags=this.wTags().map(([k,t])=>({key:k||"all",t,tap:()=>this.goMatch(k),st:(M.tag===k)?"background:linear-gradient(180deg,#FFE680,#FFC61A);color:#3A2600;":"background:var(--opt);color:var(--optInk);"}));
+    const n=Object.keys(M.won).length;return {mL,mR,mTags,mProg:"Learned "+got+" of "+all.length+" words"+(M.tag?" in this set":""),mMsg:M.msg,mDone:n===M.pairs.length,matchAgain:()=>this.goMatch(M.tag)}}
   goChapters(){const p=this.state.player;this.setScreen("chapters",{chapWho:p==="dad"?"p1":p,chapSearch:""})}
   goProfile(){this.setScreen("profile")}
   goShop(){this.setScreen("shop")}
@@ -1176,7 +1193,7 @@ class Component extends DCLogic {
   renderVals(){
     const S=this.state;if(!S.ready||!this.L)return {ready:false,isPick:true,isApp:false,rootRef:this.rootRef,fxRef:this.fxRef,beeRef:this.beeRef,zNoAv:true,rNoAv:true,dNoAv:true,pickZ:()=>{},pickR:()=>{},pickD:()=>{}};
     const L=this.L,scr=S.screen,p=S.player,o={ready:true,rootRef:this.rootRef,fxRef:this.fxRef,beeRef:this.beeRef,isPick:scr==="pick",isApp:scr!=="pick",isMap:scr==="map",isLesson:scr==="lesson",isDone:scr==="done",isProfile:scr==="profile",isBoard:scr==="board",isChapters:scr==="chapters",isNote:scr==="note",isNotes:scr==="notes",isShop:scr==="shop",isRewards:scr==="rewards",navOn:["map","board","notes","chapters","profile","shop","rewards"].includes(scr),toast:S.toast,hasToast:!!S.toast,learnOpen:S.learnOpen};
-    o.isMatch=scr==="match";if(o.isMatch)Object.assign(o,this.matchVals());o.matchOn=scr==="map"&&p==="p1";o.matchGo=()=>this.goMatch();o.matchBack=()=>this.goMap();
+    o.isMatch=scr==="match";if(o.isMatch)Object.assign(o,this.matchVals());o.matchOn=scr==="map"&&p==="p1";o.matchGo=()=>this.goMatch("");o.matchBack=()=>this.goMap();
     o.annOn=!!S.annOn&&!!p;if(o.annOn)Object.assign(o,this.annVals());
     o.rareOn=!!S.rareOn&&!!p;if(o.rareOn)Object.assign(o,this.rareVals());
     o.askOn=!!S.askOn&&!!p&&!S.annOn&&!S.rareOn;if(o.askOn)Object.assign(o,this.askVals());
@@ -1243,7 +1260,7 @@ class Component extends DCLogic {
   lessonVals(){
     const S=this.state,Q=S.round[S.qi];if(!Q)return {};const fresh=!this.isScored(Q),o={};
     o.fill=(S.qi/S.round.length*100)+"%";o.earnedTxt="+"+S.earned;o.qtype=Q.t+" ·";o.qtypeIc=fresh?"🆕":"🧠";o.qtypeTail=fresh?"new":"revise";o.qtext=Q.q;
-    {const wl=this.wordsIn(Q.q);o.hasWords=wl.length>0;o.wordChips=wl.map(w=>({h:w.h,tap:()=>this.showWord(w)}));o.wordOn=!!(S.wordOn&&S.wordOn.k===Q.q);o.wordOnTxt=o.wordOn?S.wordOn.h+" = "+S.wordOn.e:""}
+    {const wl=this.wordsIn(Q.q+" • "+Q.o.join(" • "));o.hasWords=wl.length>0;o.wordChips=wl.map(w=>({h:w.h,tap:()=>this.showWord(w)}));o.wordOn=!!(S.wordOn&&S.wordOn.k===Q.q);o.wordOnTxt=o.wordOn?S.wordOn.h+" = "+S.wordOn.e:""}
     o.hintQ=()=>this.hintQ();o.hintOp=(S.attempted||S.hintUsed||S.nextOn)?.5:1;
     o.lessonTag=S.practice?(S.practice==="sleep"?"🌙 practice":"🧪 practice"):(this.isHindi(S.lesson.id)?"🪶 Hindi · ⭐×2":"");o.hasLessonTag=!!o.lessonTag;
     o.stingT=S.firstWrong?"🐝 "+S.firstWrong+"/"+this.L.STING_AT:"";o.hasSting=!!S.firstWrong;
