@@ -1,0 +1,12 @@
+# build output
+.gradle/
+build/
+app/build/
+local.properties
+node_modules/
+# signing keys never go into this repository
+*.keystore
+*.jks
+*.p12
+*.pem
+keystore.properties

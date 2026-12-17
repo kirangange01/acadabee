@@ -1,0 +1,7 @@
+{
+  "name": "acadabee-android-tools",
+  "private": true,
+  "description": "Regenerates the Android wrapper project from the web app's manifest.",
+  "scripts": { "generate": "node gen.js .." },
+  "dependencies": { "@bubblewrap/core": "1.28.1" }
+}
