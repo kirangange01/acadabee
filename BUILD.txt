@@ -1,0 +1,10 @@
+commit: 0477bb31be6f4770c5189eb83df9eef48d4151b8
+run: https://github.com/kirangange01/acadabee/actions/runs/50080537766
+built: 2026-12-17T14:51:32Z
+result: success
+drwxr-xr-x 2 runner runner    4096 Dec 17 14:51 .
+drwxr-xr-x 9 runner runner    4096 Dec 17 14:51 ..
+-rw-r--r-- 1 runner runner     164 Dec 17 14:51 BUILD.txt
+-rw-r--r-- 1 runner runner 2109370 Dec 17 14:51 acadabee-unsigned.aab
+-rw-r--r-- 1 runner runner 2024599 Dec 17 14:51 acadabee-unsigned.apk
+-rw-r--r-- 1 runner runner    4456 Dec 17 14:51 build.log
