@@ -1,22 +1,45 @@
 {
+ "id": "./",
  "name": "AcadaBee",
  "short_name": "AcadaBee",
+ "description": "A daily learning quiz game: islands of questions from the school books, with points, streaks and a team vault.",
+ "lang": "en",
+ "dir": "ltr",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
+ "orientation": "portrait",
  "background_color": "#0B1E3A",
  "theme_color": "#0B1E3A",
+ "categories": [
+  "education",
+  "kids"
+ ],
+ "prefer_related_applications": false,
  "icons": [
   {
    "src": "icon-192.png",
    "sizes": "192x192",
-   "type": "image/png"
+   "type": "image/png",
+   "purpose": "any"
   },
   {
    "src": "icon-512.png",
    "sizes": "512x512",
    "type": "image/png",
-   "purpose": "any maskable"
+   "purpose": "any"
+  },
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
   }
  ]
 }

@@ -101,6 +101,7 @@ export function mergeProg(a,b){
     new Set([...Object.keys(x.q||{}),...Object.keys(y.q||{})]).forEach(q=>{const s=(x.q||{})[q]||{},t=(y.q||{})[q]||{};
       m.q[q]={seen:Math.max(s.seen||0,t.seen||0),ok:Math.max(s.ok||0,t.ok||0),miss:Math.max(s.miss||0,t.miss||0),last:[s.last,t.last].filter(Boolean).sort().pop()};
       if(s.m||t.m)m.q[q].m=1; if(s.sc||t.sc)m.q[q].sc=1;});
+    const fa=[x.fullAt,y.fullAt].filter(Boolean).sort().pop();if(fa)m.fullAt=fa; /* v2.2: the day the island was fully mastered */
     out.isl[id]=m;});
   return out;
 }
@@ -184,6 +185,9 @@ export const GOLD_PTS=1000, GOLDEN_OLD=500;
    nothing 10 pm–6 am (see site/rewards-ledger.sql). Tiers 4–7 are a shop (points are spent). Tiers 1–3 are the year-end trip, on points
    EARNED this year (spending never lowers them); both boys must qualify, and they get the best tier both reach. */
 export const DAY_PTS_MAX=2000, TEAM_BONUS=0.25, TEAM25_FROM="2026-11-23";
+/* v2.2: a team week that does not count, because its island goal asked for locked islands. Its gems wait for the next counted week:
+   nothing opens and nothing melts on its account */
+export const VOID_WEEKS=["2026-12-07"];
 export const RW={from:"2026-11-15",to:"2027-03-31",dayPts:100,grades:["A+","A","B+","B","C"],gradePts:{"A+":1500,"A":1000,"B+":600,"B":400,"C":0},
   tiers:{1:{pts:80000,bs:1,friends:4},2:{pts:50000,bs:2},3:{pts:30000},4:{pts:35000},5:{pts:12000},6:{pts:5000},7:{pts:2000}},
   sheets:[{k:"pa2",t:"PA-2 (Nov–Dec 2026)"},{k:"final",t:"Final report card (March 2027)"}],
@@ -205,7 +209,7 @@ export const REWARDS=[
 /* Dad (from 16 Nov 2026): no islands or points; two goals only: Duolingo every day + an average of DAD_STEPS_AVG steps a day */
 export const DAD_STEPS_AVG=7000, DAD_RULE_FROM="2026-11-16";
 /* "What's new" pop-up: shown once per device for each new version */
-export const APP_VERSION="2.11";
+export const APP_VERSION="2.2";
 /* app activity for Dad's corner (v1.92): days shown, first day recorded, gap that starts a new visit */
 export const ACT_DAYS=7,ACT_FROM="2026-11-24",ACT_GAP=5*60*1000;
 export const CELLS_PER_HIVE=20, DAY_CAP=20, STING_AT=3, SLEEP_FROM=22, SLEEP_TO=6, VAULT_HOUR=21;
@@ -213,4 +217,4 @@ export const FREEZER={price:400,max:2};
 export const HINDI_ISLANDS=["z-hindi","z-muha","r-hindi","r-nakli","d-hindi"];
 export const BADGES={p2:[{ic:"🏅",t:"First to 10,000",s:"Founder badge: the test-app record"}]};
 export const MERCH=[{k:"level5",t:"Reach Level 5 (Forager)",ok:s=>s.points>=10000},{k:"golden3",t:"Turn 3 islands golden",ok:s=>s.golden>=3},{k:"streak30",t:"A 30-day streak",ok:s=>s.bestStreak>=30}];
-export function freshSeason(){return {season:SEASON,points:0,streak:0,bestStreak:0,lastDay:null,days:[],freezers:1,frozen:[],gems:[],spent:0,cells:0,hives:0,golden:[],owned:[],rare:[],lastChest:null,pd:{},fr:0,updatedAt:0}}
+export function freshSeason(){return {season:SEASON,points:0,streak:0,bestStreak:0,lastDay:null,days:[],freezers:1,frozen:[],gems:[],spent:0,cells:0,hives:0,golden:[],owned:[],rare:[],lastChest:null,pd:{},fr:0,won:[],updatedAt:0}}

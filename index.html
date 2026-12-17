@@ -1,6 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>AcadaBee</title><meta name="theme-color" content="#0B1E3A"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AcadaBee"><script src="./config.js"></script><script src="./vendor/supabase.js"></script><script src="./vendor/react.production.min.js"></script><script src="./vendor/react-dom.production.min.js"></script><script src="./site.js"></script><script src="./support.js"></script></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>AcadaBee</title><meta name="theme-color" content="#0B1E3A"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AcadaBee"><!-- Fredoka and Nunito travel with the app (SIL Open Font License, see fonts/): no request to any other site, and they are there without internet --><link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:Fredoka;font-style:normal;font-display:swap;font-weight:300 700;src:url(fonts/fredoka-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Fredoka;font-style:normal;font-display:swap;font-weight:300 700;src:url(fonts/fredoka-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Nunito;font-style:normal;font-display:swap;font-weight:200 900;src:url(fonts/nunito-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Nunito;font-style:normal;font-display:swap;font-weight:200 900;src:url(fonts/nunito-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><script>window.AB_V="1970f86dc6"</script><script src="./config.js?v=1970f86dc6"></script><script src="./vendor/supabase.js?v=1970f86dc6"></script><script src="./vendor/react.production.min.js?v=1970f86dc6"></script><script src="./vendor/react-dom.production.min.js?v=1970f86dc6"></script><script src="./site.js?v=1970f86dc6"></script><script src="./support.js?v=1970f86dc6"></script></head><body>
 <x-dc>
-<helmet><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@600;700;800;900&amp;display=swap"><style>html,body{margin:0;background:#0B1E3A}body{font-family:Nunito,system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:#45E0E6}a:hover{color:#8FF3F5}button{font-family:Nunito,system-ui,sans-serif}input,select,textarea{font-family:Nunito,system-ui,sans-serif}@keyframes rbFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}@keyframes wave{0%,100%{transform:translateX(0)}50%{transform:translateX(-18px)}}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}@keyframes popIn{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}@keyframes toastIn{0%{transform:translate(-50%,20px);opacity:0}100%{transform:translate(-50%,0);opacity:1}}@keyframes rareSpin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){[data-rare] *{animation:none!important}}</style></helmet>
+<helmet><style>html,body{margin:0;background:#0B1E3A}body{font-family:Nunito,system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:#45E0E6}a:hover{color:#8FF3F5}button{font-family:Nunito,system-ui,sans-serif}input,select,textarea{font-family:Nunito,system-ui,sans-serif}@keyframes rbFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}@keyframes wave{0%,100%{transform:translateX(0)}50%{transform:translateX(-18px)}}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}@keyframes popIn{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}@keyframes toastIn{0%{transform:translate(-50%,20px);opacity:0}100%{transform:translate(-50%,0);opacity:1}}@keyframes rareSpin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){[data-rare] *{animation:none!important}}</style></helmet>
 <div ref="{{ rootRef }}" style="min-height:100vh;background:var(--bg,linear-gradient(180deg,#0B1E3A 0%,#10637A 48%,#2FC2D9 78%,#8FEBF7 100%));font-family:Nunito,system-ui,sans-serif;color:var(--ink,#fff);position:relative;overflow-x:hidden">
 
   <!-- PICK -->
@@ -30,7 +30,8 @@
       </button></sc-if>
       <sc-if value="{{ showD }}" hint-placeholder-val="{{ true }}"><button onClick="{{ pickD }}" aria-label="Dad's corner: goals, sick days and rewards" style="align-self:center;margin-top:6px;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font:800 14px/1 Nunito,sans-serif;box-shadow:inset 0 2px 0 rgba(255,255,255,.22),0 8px 16px -8px rgba(0,0,0,.45)" style-active="transform:translateY(2px)">👔 Dad's corner<span style="font:700 12px/1 Nunito,sans-serif;color:#C9F3FF">goals · sick days · rewards</span>→</button></sc-if>
     </div>
-    <p style="margin:auto 0 0;padding-top:20px;font:700 12px/1.4 Nunito,sans-serif;color:#0B2E3F;text-align:center;position:relative">AcadaBee v2.11 · Season 1 · built by the founders · island map by {{ zName }} · Raybees by {{ rName }}</p>
+    <sc-if value="{{ instOn }}" hint-placeholder-val="{{ false }}"><div data-install="1" style="width:100%;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:22px;background:rgba(11,30,58,.72);color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.14),0 12px 20px -10px rgba(0,0,0,.5);text-align:left"><b style="font:600 17px/1.2 Fredoka,sans-serif">📲 {{ instT }}</b><span style="font:700 13px/1.4 Nunito,sans-serif;color:#C9F3FF">{{ instS }}</span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-if value="{{ instCan }}" hint-placeholder-val="{{ false }}"><button onClick="{{ instGo }}" data-install-go="1" style="border:0;cursor:pointer;padding:12px 18px;border-radius:999px;background:linear-gradient(180deg,#FFE680,#FFC61A);color:#3A2600;font:800 15px/1 Nunito,sans-serif;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -4px 0 rgba(160,100,0,.35)" style-active="transform:translateY(2px)">Install</button></sc-if><button onClick="{{ instLater }}" style="border:0;cursor:pointer;padding:12px 16px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font:800 14px/1 Nunito,sans-serif" style-active="transform:translateY(2px)">Not now</button></div></div></sc-if>
+    <p style="margin:auto 0 0;padding-top:20px;font:700 12px/1.4 Nunito,sans-serif;color:#0B2E3F;text-align:center;position:relative">AcadaBee v2.2 · Season 1 · built by the founders · island map by {{ zName }} · Raybees by {{ rName }}</p>
   </div>
   </sc-if>
 
@@ -51,7 +52,7 @@
     <sc-if value="{{ isMap }}">
     <div data-screen-label="Map" style="display:flex;flex-direction:column;gap:14px">
     <sc-if value="{{ matchOn }}">
-    <button onClick="{{ matchGo }}" style="border:0;cursor:pointer;padding:16px 18px;border-radius:22px;text-align:left;background:var(--hint);color:var(--hintInk);font:600 17px/1.2 Fredoka,sans-serif;box-shadow:inset 0 3px 0 rgba(255,255,255,.3),inset 0 -6px 0 rgba(0,0,0,.12)" style-active="transform:translateY(2px)">🔗 Match the Hindi words<span style="display:block;font:700 12px/1.3 Nunito,sans-serif;margin-top:4px">Hindi on the left, English on the right</span></button>
+    <button onClick="{{ matchGo }}" style="border:0;cursor:pointer;padding:16px 18px;border-radius:22px;text-align:left;background:var(--hint);color:var(--hintInk);font:600 17px/1.2 Fredoka,sans-serif;box-shadow:inset 0 3px 0 rgba(255,255,255,.3),inset 0 -6px 0 rgba(0,0,0,.12)" style-active="transform:translateY(2px)">🔗 Match the following<span style="display:block;font:700 12px/1.3 Nunito,sans-serif;margin-top:4px">{{ matchBanS }}</span></button>
     </sc-if>
       <sc-if value="{{ showNoteHint }}">
       <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:20px;background:var(--hint);color:var(--hintInk);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -5px 0 rgba(0,0,0,.15),0 10px 16px -8px var(--shadow)">
@@ -119,21 +120,29 @@
     <div data-screen-label="Match" style="display:flex;flex-direction:column;gap:14px">
       <div style="display:flex;align-items:center;gap:12px">
         <button onClick="{{ matchBack }}" aria-label="Back to map" style="border:0;cursor:pointer;flex:none;width:44px;height:44px;border-radius:16px;display:grid;place-items:center;background:var(--opt);color:var(--optInk);font:700 18px/1 Fredoka,sans-serif">✕</button>
-        <span style="font:600 20px/1.2 Fredoka,sans-serif;color:var(--ink)">Match the words</span>
+        <span style="font:600 20px/1.2 Fredoka,sans-serif;color:var(--ink);flex:1;min-width:0">{{ mTitle }}</span>
+        <button onClick="{{ sndTap }}" aria-label="{{ sndLabel }}" aria-pressed="{{ sndIsOn }}" data-snd="1" style="border:0;cursor:pointer;flex:none;width:44px;height:44px;border-radius:16px;display:grid;place-items:center;background:var(--opt);box-shadow:inset 0 2px 0 var(--cardHi),inset 0 -4px 0 var(--cardLo),0 8px 12px -6px var(--shadow);font-size:18px" style-active="transform:translateY(2px)">{{ sndIc }}</button>
       </div>
+      <div data-msets="1" style="display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none">
+        <sc-for list="{{ mSets }}" as="g" hint-placeholder-count="8">
+          <button onClick="{{ g.tap }}" data-mset="{{ g.on }}" style="border:0;cursor:pointer;flex:none;padding:9px 12px;border-radius:999px;font:800 13px/1.1 Nunito,sans-serif;white-space:nowrap;{{ g.st }}">{{ g.t }}</button>
+        </sc-for>
+      </div>
+      <sc-if value="{{ mHasTags }}">
       <div style="display:flex;flex-wrap:wrap;gap:6px">
         <sc-for list="{{ mTags }}" as="g" hint-placeholder-count="8">
           <button onClick="{{ g.tap }}" style="border:0;cursor:pointer;padding:7px 11px;border-radius:999px;font:800 13px/1.1 Nunito,sans-serif;{{ g.st }}">{{ g.t }}</button>
         </sc-for>
       </div>
-      <p style="margin:0;font:700 14px/1.4 Nunito,sans-serif;color:var(--soft)">Tap a Hindi word, then its English meaning. {{ mProg }}</p>
+      </sc-if>
+      <p style="margin:0;font:700 14px/1.4 Nunito,sans-serif;color:var(--soft)">{{ mHelp }} {{ mProg }}</p>
       <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
-        <div style="display:flex;flex-direction:column;gap:10px">
+        <div data-mcol="l" style="display:flex;flex-direction:column;gap:10px">
           <sc-for list="{{ mL }}" as="m" hint-placeholder-count="6">
             <button onClick="{{ m.tap }}" style="border:0;cursor:pointer;min-height:58px;padding:10px;border-radius:18px;font:800 16px/1.3 Nunito,sans-serif;{{ m.st }}">{{ m.t }}</button>
           </sc-for>
         </div>
-        <div style="display:flex;flex-direction:column;gap:10px">
+        <div data-mcol="r" style="display:flex;flex-direction:column;gap:10px">
           <sc-for list="{{ mR }}" as="m" hint-placeholder-count="6">
             <button onClick="{{ m.tap }}" style="border:0;cursor:pointer;min-height:58px;padding:10px;border-radius:18px;font:700 14px/1.3 Nunito,sans-serif;{{ m.st }}">{{ m.t }}</button>
           </sc-for>
@@ -141,7 +150,7 @@
       </div>
       <p style="margin:0;font:700 14px/1.4 Nunito,sans-serif;color:var(--ink);min-height:20px">{{ mMsg }}</p>
       <sc-if value="{{ mDone }}">
-      <button onClick="{{ matchAgain }}" style="border:0;cursor:pointer;padding:16px;border-radius:22px;font:600 18px/1 Fredoka,sans-serif;color:#3A2600;background:linear-gradient(180deg,#FFE680,#FFC61A)">🎉 All matched! Another six</button>
+      <button onClick="{{ matchAgain }}" style="border:0;cursor:pointer;padding:16px;border-radius:22px;font:600 18px/1 Fredoka,sans-serif;color:#3A2600;background:linear-gradient(180deg,#FFE680,#FFC61A)">{{ mAgainT }}</button>
       </sc-if>
     </div>
     </sc-if>
@@ -157,6 +166,7 @@
         <button onClick="{{ noteLesson }}" aria-label="Add a note about this question" style="border:0;cursor:pointer;flex:none;width:44px;height:44px;border-radius:16px;display:grid;place-items:center;background:var(--opt);box-shadow:inset 0 2px 0 var(--cardHi),inset 0 -4px 0 var(--cardLo),0 8px 12px -6px var(--shadow);font-size:18px" style-active="transform:translateY(2px)">📝</button>
       </div>
       <div style="position:relative;margin-top:44px;padding:22px 20px 20px;border-radius:28px;background:var(--card);box-shadow:inset 0 3px 0 var(--cardHi),inset 0 -8px 0 var(--cardLo),0 18px 30px -12px var(--shadow);display:flex;flex-direction:column;gap:10px">
+        <button onClick="{{ sndTap }}" aria-label="{{ sndLabel }}" aria-pressed="{{ sndIsOn }}" data-snd="1" style="position:absolute;left:0;top:-52px;border:0;cursor:pointer;flex:none;width:44px;height:44px;border-radius:16px;display:grid;place-items:center;background:var(--opt);box-shadow:inset 0 2px 0 var(--cardHi),inset 0 -4px 0 var(--cardLo),0 8px 12px -6px var(--shadow);font-size:18px" style-active="transform:translateY(2px)">{{ sndIc }}</button>
         <div style="position:absolute;right:12px;top:-62px;width:84px;filter:drop-shadow(0 10px 8px rgba(0,0,0,.35));animation:rbFloat 3s ease-in-out infinite"><svg viewBox="0 0 140 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block"><g fill="url(#rbW)" stroke="#9ED5F2" stroke-width="1.5"><path d="M33 56 C10 40 -2 58 6 76 C12 88 26 86 33 76 Z"></path><path d="M107 60 C130 44 142 60 134 78 C128 90 114 88 107 80 Z"></path></g><g fill="none" stroke="#2A1B10" stroke-width="3" stroke-linecap="round"><path d="M58 41 C57 30 56 22 54 14 c-6 -8 -16 2 -8 8 c5 4 11 -3 6 -6"></path><path d="M84 40 C88 30 92 22 97 13 c6 -8 16 2 8 8 c-5 4 -11 -3 -6 -6"></path></g><path d="M70 124 L65 140 L75 140 Z" fill="#2A1B10"></path><rect x="30" y="40" width="80" height="84" rx="20" fill="url(#rbB)"></rect><g clip-path="url(#rbC)"><rect x="26" y="84" width="88" height="11" fill="url(#rbS)"></rect><rect x="26" y="103" width="88" height="11" fill="url(#rbS)"></rect></g><path d="M40 54 Q44 45 57 44" stroke="#fff" stroke-opacity=".75" stroke-width="4" stroke-linecap="round" fill="none"></path><ellipse cx="56" cy="64" rx="8" ry="10" fill="#fff"></ellipse><ellipse cx="84" cy="64" rx="8" ry="10" fill="#fff"></ellipse><circle cx="57" cy="66" r="4" fill="#1C120B"></circle><circle cx="85" cy="66" r="4" fill="#1C120B"></circle><circle cx="58.5" cy="64.5" r="1.4" fill="#fff"></circle><circle cx="86.5" cy="64.5" r="1.4" fill="#fff"></circle><path d="M62 78 Q70 86 78 78" stroke="#1C120B" stroke-width="3" stroke-linecap="round" fill="none"></path></svg></div>
         <span style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:5px 12px;border-radius:10px;background:var(--chip);color:var(--chipInk);font:600 12px/1.2 Fredoka,sans-serif;letter-spacing:.06em;text-transform:uppercase;box-shadow:inset 0 -3px 0 rgba(0,0,0,.35)"><span>{{ qtype }}</span><span>{{ qtypeIc }}</span><span>{{ qtypeTail }}</span></span>
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:-4px"><sc-if value="{{ hasLessonTag }}"><span style="padding:4px 10px;border-radius:999px;background:var(--hint);color:var(--hintInk);font:800 11px/1.2 Nunito,sans-serif">{{ lessonTag }}</span></sc-if><sc-if value="{{ hasSting }}"><span style="padding:4px 10px;border-radius:999px;background:linear-gradient(180deg,#FFB5A8,#FF6F61);color:#fff;font:800 11px/1.2 Nunito,sans-serif">{{ stingT }}</span></sc-if></div>
@@ -207,6 +217,7 @@
         <button onClick="{{ doneNext }}" disabled="{{ noNext }}" style="border:0;cursor:pointer;padding:14px 8px;border-radius:20px;display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--opt);color:var(--optInk);box-shadow:inset 0 2px 0 var(--cardHi),inset 0 -5px 0 var(--cardLo),0 10px 16px -8px var(--shadow);opacity:{{ nextOp }}" style-active="transform:translateY(3px)"><span style="font-size:26px;line-height:1">➡️</span><b style="font:600 16px/1 Fredoka,sans-serif">Next</b><small style="font:700 11px/1.2 Nunito,sans-serif;color:var(--soft)">{{ nextSub }}</small></button>
       </div>
       <button onClick="{{ doneBack }}" style="border:0;cursor:pointer;width:100%;margin-top:8px;padding:18px;border-radius:22px;font:600 20px/1 Fredoka,sans-serif;color:#3A2600;background:linear-gradient(180deg,#FFE680,#FFC61A);box-shadow:inset 0 3px 0 rgba(255,255,255,.6),inset 0 -8px 0 rgba(160,100,0,.35),0 16px 26px -10px var(--shadow)" style-active="transform:translateY(4px)">🗺️ Back to the map</button>
+      <sc-if value="{{ hasDoneMatch }}"><button onClick="{{ doneMatch }}" data-done-match="1" style="border:0;cursor:pointer;width:100%;padding:14px;border-radius:18px;background:var(--hint);color:var(--hintInk);font:800 15px/1 Nunito,sans-serif;box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -5px 0 rgba(0,0,0,.12),0 10px 16px -8px var(--shadow)" style-active="transform:translateY(3px)">🔗 Match this island's pairs</button></sc-if>
       <button onClick="{{ noteDone }}" style="border:0;cursor:pointer;width:100%;padding:14px;border-radius:18px;background:var(--opt);color:var(--optInk);font:800 15px/1 Nunito,sans-serif;box-shadow:inset 0 2px 0 var(--cardHi),inset 0 -5px 0 var(--cardLo),0 10px 16px -8px var(--shadow)" style-active="transform:translateY(3px)">📝 Note about this island</button>
     </div>
     </sc-if>
@@ -239,6 +250,8 @@
         <span style="height:12px;border-radius:999px;background:var(--field);box-shadow:inset 0 2px 4px rgba(0,0,0,.25);overflow:hidden"><span style="display:block;height:100%;width:{{ nextW }};border-radius:999px;background:linear-gradient(180deg,#FFE680,#FFB800)"></span></span>
       </div>
       </sc-if>
+      <sc-if value="{{ instOn }}" hint-placeholder-val="{{ false }}"><div data-install="1" style="position:relative;display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:22px;background:rgba(11,30,58,.72);color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.14),0 12px 20px -10px rgba(0,0,0,.5);text-align:left"><b style="font:600 17px/1.2 Fredoka,sans-serif">📲 {{ instT }}</b><span style="font:700 13px/1.4 Nunito,sans-serif;color:#C9F3FF">{{ instS }}</span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-if value="{{ instCan }}" hint-placeholder-val="{{ false }}"><button onClick="{{ instGo }}" data-install-go="1" style="border:0;cursor:pointer;padding:12px 18px;border-radius:999px;background:linear-gradient(180deg,#FFE680,#FFC61A);color:#3A2600;font:800 15px/1 Nunito,sans-serif;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -4px 0 rgba(160,100,0,.35)" style-active="transform:translateY(2px)">Install</button></sc-if><button onClick="{{ instLater }}" style="border:0;cursor:pointer;padding:12px 16px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font:800 14px/1 Nunito,sans-serif" style-active="transform:translateY(2px)">Not now</button></div></div></sc-if>
+      <button onClick="{{ sndTap }}" aria-pressed="{{ sndIsOn }}" data-snd="2" style="border:0;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:20px;background:var(--card);color:var(--ink);box-shadow:inset 0 2px 0 var(--cardHi),inset 0 -6px 0 var(--cardLo),0 12px 18px -8px var(--shadow);text-align:left" style-active="transform:translateY(3px)"><span style="font-size:26px;line-height:1">{{ sndIc }}</span><span style="display:flex;flex-direction:column;gap:2px"><b style="font:600 16px/1.2 Fredoka,sans-serif">{{ sndT }}</b><small style="font:700 12px/1.3 Nunito,sans-serif;color:var(--soft)">Tap to switch. The same button is on every question.</small></span></button>
       <h3 style="margin:8px 4px 0;font:600 18px/1 Fredoka,sans-serif;color:var(--ink)">1 · Pick your bee</h3>
       <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
         <sc-for list="{{ beeOpts }}" as="b" hint-placeholder-count="6">
@@ -322,7 +335,7 @@
           </div>
         </sc-for>
         <div style="padding:12px 14px;border-radius:16px;background:{{ resBg }};color:{{ resInk }};font:800 13px/1.4 Nunito,sans-serif;text-wrap:pretty">{{ resT }}</div>
-        <p style="margin:0;font:700 12px/1.4 Nunito,sans-serif;color:var(--soft)">Team rule: gems wait in the Team Vault. Sunday 9 pm: if all three hit their goals, it opens with a +25% bonus, and that week's reward points get +25% too. A day counts when you finish a full round (no bee sting). Missed a day? Do 2 extra rounds for it by Sunday. Your own ⭐ points always count.</p>
+        <p style="margin:0;font:700 12px/1.4 Nunito,sans-serif;color:var(--soft)">Team rule: gems wait in the Team Vault. Sunday 9 pm: if all three hit their goals, it opens with a +25% bonus, and that week's reward points get +25% too. A day counts when you finish a full round (no bee sting). Missed a day? Do 2 extra rounds for it by Sunday. Islands: one round on each island that was open and not yet fully mastered when the week began. Your own ⭐ points always count.</p>
       </div>
       <sc-if value="{{ showActivity }}">
       <div data-activity="1" style="padding:16px 18px;border-radius:24px;background:var(--card);box-shadow:inset 0 3px 0 var(--cardHi),inset 0 -8px 0 var(--cardLo),0 16px 26px -10px var(--shadow);display:flex;flex-direction:column;gap:12px">
@@ -681,16 +694,18 @@ class Component extends DCLogic {
   componentDidMount(){
     window.__ab=this;
     const sup=document.querySelector('script[src*="support.js"]'),base=sup?new URL(".",sup.src).href:new URL(".",location.href).href;
-    Promise.all([import(base+"acadabee-data.js"),import(base+"acadabee-lib.js")]).then(([D,L])=>{
+    const VQ=window.AB_V?"?v="+window.AB_V:""; /* v2.2 build stamp: the same address the page uses, so both get the same copy */
+    Promise.all([import(base+"acadabee-data.js"+VQ),import(base+"acadabee-lib.js"+VQ)]).then(([D,L])=>{
       this.D=D;this.L=L;L.prepPools(D.LESSONS,D.BANK);
       const prev=this.load("ab_who",null);
       this.setState({ready:true,prevWho:(prev&&D.LESSONS[prev])?prev:null},()=>{this.applyTheme();this.initDb()});
     }).catch(e=>console.error("AcadaBee: content failed to load",e));
     this._esc=e=>{if(e.key==="Escape"&&this.state.learnOpen)this.setState({learnOpen:false})};document.addEventListener("keydown",this._esc);
-    this._hyd=()=>{if(!this.L)return;Promise.resolve(this.state.db?this.loadSnap().then(()=>this.pullNotes()).then(()=>this.pullWishes()).then(()=>this.pullRewards()).then(()=>this.fetchBoard()):null).then(()=>{this.forceUpdate();this.announceNotes()})};window.addEventListener("ab-hydrated",this._hyd);
+    this._hyd=()=>{if(!this.L)return;Promise.resolve(this.state.db?this.loadSnap().then(()=>this.pullNotes()).then(()=>this.pullWishes()).then(()=>this.pullRewards()).then(()=>this.fetchBoard()):null).then(()=>{this.keepWins();this.flushUnsynced();this.forceUpdate();this.announceNotes()})};window.addEventListener("ab-hydrated",this._hyd);
+    this._inst=()=>this.forceUpdate();window.addEventListener("ab-install",this._inst);
     this._act=setInterval(()=>this.actTick(),60000);this._actVis=()=>this.actTick();document.addEventListener("visibilitychange",this._actVis);
   }
-  componentWillUnmount(){document.removeEventListener("keydown",this._esc);window.removeEventListener("ab-hydrated",this._hyd);clearInterval(this._act);document.removeEventListener("visibilitychange",this._actVis)}
+  componentWillUnmount(){document.removeEventListener("keydown",this._esc);window.removeEventListener("ab-hydrated",this._hyd);window.removeEventListener("ab-install",this._inst);clearInterval(this._act);document.removeEventListener("visibilitychange",this._actVis)}
   componentDidUpdate(){this.applyTheme()}
   applyTheme(){const r=this.rootRef.current;if(!r||!this.L)return;const S=this.state,key=S.screen==="pick"?"pick":this.L.WORLDS[this.worldOf(S.player||"p2")].theme;if(this._theme===key)return;this._theme=key;const th=this.L.THEMES[key];Object.keys(th).forEach(k=>r.style.setProperty("--"+k,th[k]))}
 
@@ -716,21 +731,48 @@ class Component extends DCLogic {
   showWord(w){const S=this.state,Q=S.round[S.qi];if(!Q)return;this.setState({wordOn:{k:Q.q,h:w.h,e:w.e}})}
   wTags(){return [["","All"],["1","Ch 1"],["2","Ch 2"],["3","Ch 3"],["4","Ch 4"],["5","Ch 5"],["6","Ch 6"],["7","Ch 7"],["8","Ch 8"],["9","Ch 9"],["10","Ch 10"],["कोश","Book words"],["शीट","Sheets"],["व्या","Grammar"],["मु","मुहावरे"]]}
   wLearned(){return this.load("ab_words_"+this.state.player,{})}
-  goMatch(tag){tag=tag||"";const all=(this.D.WORDS||[]).filter(w=>!tag||w.c===tag),lr=this.wLearned(),sh=a=>this.L.shuffle(a.slice());
+  /* Match the following. v2.01: player 1's Hindi word list (D.WORDS, by chapter). v2.2: every island has a set of pairs (D.MATCH), for both boys.
+     Free revision on any island: no points, no gems, nothing counts for the week. A game is 5 pairs (6 for the word list), pairs not yet learned first.
+     Learned = matched without a wrong tap; saved on this device (ab_words_<player> for the word list, ab_mpairs_<player> for the island sets) */
+  mSets(p){const M=this.D.MATCH||{};return this.liveIslands(p).filter(Lx=>(M[Lx.id]||[]).length>=5).map(Lx=>({id:Lx.id,ic:Lx.icon,t:Lx.title.replace(/ Island$/,"")}))}
+  mHasWords(p){return p==="p1"&&(this.D.WORDS||[]).length>0}
+  mPool(set,tag){if(set==="words")return (this.D.WORDS||[]).filter(w=>!tag||w.c===tag);return ((this.D.MATCH||{})[set]||[]).map(x=>({h:x[0],e:x[1]}))}
+  mGot(set){if(set==="words")return this.wLearned();return this.load("ab_mpairs_"+this.state.player,{})[set]||{}}
+  mStart(set,tag,W){this.store("ab_mlast_"+this.state.player,set);
+    this.setScreen("match",{match:{set,tag,pairs:W,left:this.L.shuffle(W.map((w,i)=>i)),right:this.L.shuffle(W.map((w,i)=>i)),sel:null,won:{},bad:{},msg:""}});
+    setTimeout(()=>{const r=this.rootRef.current,el=r&&r.querySelector('[data-mset="1"]');if(el&&el.scrollIntoView)try{el.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}},60)}
+  goMatch(tag){tag=tag||"";const all=this.mPool("words",tag),lr=this.wLearned(),sh=a=>this.L.shuffle(a.slice());
     const pool=sh(all.filter(w=>!lr[w.h])).concat(sh(all.filter(w=>lr[w.h]))),W=[],H={},E={};
     for(const w of pool){if(W.length>=6)break;if(H[w.h]||E[w.e.toLowerCase()])continue;H[w.h]=1;E[w.e.toLowerCase()]=1;W.push(w)}
-    this.setScreen("match",{match:{tag,pairs:W,left:this.L.shuffle(W.map((w,i)=>i)),right:this.L.shuffle(W.map((w,i)=>i)),sel:null,won:{},bad:{},msg:""}})}
-  matchTap(side,i){const M=this.state.match;if(!M)return;if(M.won[i]!==undefined)return;
+    this.mStart("words",tag,W)}
+  goMatchSet(id){const all=this.mPool(id),got=this.mGot(id),sh=a=>this.L.shuffle(a.slice());if(all.length<5){this.toast("No pairs for this island yet");return}
+    this.mStart(id,"",sh(all.filter(w=>!got[w.h])).concat(sh(all.filter(w=>got[w.h]))).slice(0,5))}
+  /* from the Map: the set used last; the first time, an island still to play this week, so the new sets are the first thing they see */
+  goMatchAuto(){const p=this.state.player,sets=this.mSets(p),last=this.load("ab_mlast_"+p,null);
+    if(last==="words"&&this.mHasWords(p)){this.goMatch("");return}
+    if(last&&sets.some(x=>x.id===last)){this.goMatchSet(last);return}
+    let pick=null;try{const st=this.boyStatus(p,this.weekInfo());pick=(st.left||[]).map(x=>x.id).find(id=>sets.some(x=>x.id===id))||null}catch(e){}
+    if(!pick&&sets.length)pick=sets[0].id;
+    if(pick)this.goMatchSet(pick);else if(this.mHasWords(p))this.goMatch("");else this.toast("No match sets yet")}
+  matchTap(side,i){const M=this.state.match;if(!M)return;if(M.won[i]!==undefined)return;const isW=M.set==="words";
     if(side==="l"){this.setState({match:Object.assign({},M,{sel:i,msg:""})});return}
-    if(M.sel===null||M.sel===undefined){this.setState({match:Object.assign({},M,{msg:"Tap a Hindi word first"})});return}
-    if(M.sel===i){const won=Object.assign({},M.won,{[i]:true}),w=M.pairs[i];if(!M.bad[i]){const lr=this.wLearned();lr[w.h]=1;this.store("ab_words_"+this.state.player,lr)}
-      this.setState({match:Object.assign({},M,{won,sel:null,msg:"Yes! "+w.h+" = "+w.e})});return}
-    const bad=Object.assign({},M.bad,{[M.sel]:true});this.setState({match:Object.assign({},M,{bad,sel:null,msg:"Not that one, try again"})})}
-  matchVals(){const M=this.state.match;if(!M)return {};const sel=M.sel,lr=this.wLearned(),all=(this.D.WORDS||[]).filter(w=>!M.tag||w.c===M.tag),got=all.filter(w=>lr[w.h]).length;
-    const mL=M.left.map(i=>({i,t:M.pairs[i].h,tap:()=>this.matchTap("l",i),st:M.won[i]?"opacity:.35;":(sel===i?"background:var(--hint);color:var(--hintInk);":"background:var(--opt);color:var(--optInk);")}));
-    const mR=M.right.map(i=>({i,t:M.pairs[i].e,tap:()=>this.matchTap("r",i),st:M.won[i]?"opacity:.35;":"background:var(--opt);color:var(--optInk);"}));
-    const mTags=this.wTags().map(([k,t])=>({key:k||"all",t,tap:()=>this.goMatch(k),st:(M.tag===k)?"background:linear-gradient(180deg,#FFE680,#FFC61A);color:#3A2600;":"background:var(--opt);color:var(--optInk);"}));
-    const n=Object.keys(M.won).length;return {mL,mR,mTags,mProg:"Learned "+got+" of "+all.length+" words"+(M.tag?" in this set":""),mMsg:M.msg,mDone:n===M.pairs.length,matchAgain:()=>this.goMatch(M.tag)}}
+    if(M.sel===null||M.sel===undefined){this.setState({match:Object.assign({},M,{msg:isW?"Tap a Hindi word first":"Tap one on the left first"})});return}
+    if(M.sel===i){const won=Object.assign({},M.won,{[i]:true}),w=M.pairs[i];
+      if(!M.bad[i]){if(isW){const lr=this.wLearned();lr[w.h]=1;this.store("ab_words_"+this.state.player,lr)}
+        else{const k="ab_mpairs_"+this.state.player,all=this.load(k,{});(all[M.set]=all[M.set]||{})[w.h]=1;this.store(k,all)}}
+      this.snd(Object.keys(won).length===M.pairs.length?"done":"pair");
+      this.setState({match:Object.assign({},M,{won,sel:null,msg:"Yes! "+w.h+(isW?" = ":" → ")+w.e})});return}
+    const bad=Object.assign({},M.bad,{[M.sel]:true});this.snd("bad");this.setState({match:Object.assign({},M,{bad,sel:null,msg:"Not that one, try again"})})}
+  matchVals(){const M=this.state.match;if(!M)return {};const p=this.state.player,isW=M.set==="words",sel=M.sel,got=this.mGot(M.set),all=this.mPool(M.set,M.tag),n=all.filter(w=>got[w.h]).length;
+    const on="background:linear-gradient(180deg,#FFE680,#FFC61A);color:#3A2600;",off="background:var(--opt);color:var(--optInk);",fs=isW?"":"font-size:14px;line-height:1.3;";
+    const mL=M.left.map(i=>({i,t:M.pairs[i].h,tap:()=>this.matchTap("l",i),st:fs+(M.won[i]?"opacity:.35;":(sel===i?"background:var(--hint);color:var(--hintInk);":off))}));
+    const mR=M.right.map(i=>({i,t:M.pairs[i].e,tap:()=>this.matchTap("r",i),st:fs+(M.won[i]?"opacity:.35;":off)}));
+    const mTags=isW?this.wTags().map(([k,t])=>({key:k||"all",t,tap:()=>this.goMatch(k),st:(M.tag===k)?on:off})):[];
+    const mSets=(this.mHasWords(p)?[{key:"words",t:"📖 Hindi words",tap:()=>this.goMatch(""),st:isW?on:off,on:isW?"1":"0"}]:[]).concat(this.mSets(p).map(x=>({key:x.id,t:x.ic+" "+x.t,tap:()=>this.goMatchSet(x.id),st:M.set===x.id?on:off,on:M.set===x.id?"1":"0"})));
+    const Lx=isW?null:this.lessonById(p,M.set),ttl=Lx?Lx.title:"",wonN=Object.keys(M.won).length;
+    const mProg=isW?("Learned "+n+" of "+all.length+" words"+(M.tag?" in this set":"")):(n>=all.length?"🌟 All "+all.length+" pairs learned on "+ttl+"!":"Learned "+n+" of "+all.length+" pairs on "+ttl+".");
+    return {mTitle:"Match the following",mSets,mHasTags:isW,mTags,mL,mR,mHelp:isW?"Tap a Hindi word, then its English meaning.":"Tap one on the left, then its match on the right. Revision only: no points.",mProg,mMsg:M.msg,mDone:wonN===M.pairs.length,
+      mAgainT:"🎉 All matched! Another "+(isW?"six":"five"),matchAgain:()=>isW?this.goMatch(M.tag):this.goMatchSet(M.set)}}
   goChapters(){const p=this.state.player;this.setScreen("chapters",{chapWho:p==="dad"?"p1":p,chapSearch:""})}
   goProfile(){this.setScreen("profile")}
   goShop(){this.setScreen("shop")}
@@ -747,7 +789,16 @@ class Component extends DCLogic {
   examOver(x){const t=this.L.today();return x.d<t||(x.d===t&&new Date().getHours()>=13)}
   upcomingExams(p){return (this.L.EXAMS[p]||[]).filter(x=>!this.examOver(x))}
   examWeek(p){const W=this.weekInfo();return (this.L.EXAMS[p]||[]).some(x=>x.d>=W.start)}
-  requiredIslands(p){const live=this.liveIslands(p);if(!this.examWeek(p))return live;const ids=new Set(this.upcomingExams(p).flatMap(x=>x.isl));return live.filter(L=>ids.has(L.id))}
+  requiredIslands(p){const live=this.liveIslands(p);if(!this.examWeek(p))return this.weekOpenList(p,this.weekInfo());const ids=new Set(this.upcomingExams(p).flatMap(x=>x.isl));return live.filter(L=>ids.has(L.id))}
+  /* v2.2 (Kiran chose option a on 17 Dec): in a normal week the island goal is one round on each island that was open and not yet fully mastered
+     when the week began. fullAt is the day an island became fully mastered (saved from v2.2 on; none means long ago), so an island that opens
+     during a week joins the list the week after, and the list never grows in mid-week */
+  weekOpenList(p,W){const g=this.progOf(p),ipOf=id=>(g&&g.isl[id])||null,fa=id=>{const ip=ipOf(id);return (ip&&ip.fullAt)||""},locks=W.end>=this.L.LOCKS_FROM,out=[];
+    const full=Lx=>{const ip=ipOf(Lx.id);return !!ip&&Lx.qs.length>0&&Lx.qs.every(Q=>ip.q&&ip.q[Q.id]&&ip.q[Q.id].m)};
+    this.buildIsles(p).forEach(it=>(it.lands?it.lands.map(l=>l.stops):[it.stops]).forEach(st=>st.forEach((Lx,i)=>{const pv=i>0?st[i-1]:null;
+      const open=!locks||!pv||(full(pv)&&fa(pv.id)<W.start),doneBefore=full(Lx)&&fa(Lx.id)<W.start,shutNow=!W.final&&locks&&!!pv&&!full(pv);
+      if(open&&!doneBefore&&!shutNow)out.push(Lx)})));
+    return out}
   lessonById(p,id){return this.D.LESSONS[p].find(L=>L.id===id)}
   subjOf(p,id){const r=(this.D.CHAPTERS[p]||[]).find(c=>c.isl===id);return r?r.s:"Specials"}
   examDateOf(p,id){const x=this.upcomingExams(p).find(e=>e.isl.includes(id));return x?x.d:null}
@@ -801,8 +852,13 @@ class Component extends DCLogic {
     return this.L.shuffle(out)}
   sleeping(){const h=new Date().getHours();return h>=this.L.SLEEP_FROM||h<this.L.SLEEP_TO}
   roundsToday(p){return this.roundsByDay(p)[this.L.today()]||0}
-  practiceWhy(p){const L=this.L;if(L.today()<L.LAUNCH)return "prelaunch";if(this.sleeping())return "sleep";if(this.roundsToday(p)>=L.DAY_CAP)return "cap";if(p!=="dad"&&this.state.db&&this.rwTodayPts(p)>=L.DAY_PTS_MAX)return "max";if(p!=="dad"&&this.clockOff())return "clock";return null}
+  practiceWhy(p){const L=this.L;if(L.today()<L.LAUNCH)return "prelaunch";if(this.offNow())return "offline";if(this.sleeping())return "sleep";if(this.roundsToday(p)>=L.DAY_CAP)return "cap";if(p!=="dad"&&this.state.db&&this.rwTodayPts(p)>=L.DAY_PTS_MAX)return "max";if(p!=="dad"&&this.clockOff())return "clock";return null}
   whatsNew(){const Z=String(this.L.NAMES.p1||"").split(" ")[0],R=String(this.L.NAMES.p2||"").split(" ")[0],seen=parseFloat(this.load("ab_seen_ver",null))||0;return [
+    {v:2.2,key:"weekisl",ic:"🏝️",t:"New island goal for the week: one round on each island that was open and not yet fully mastered when the week began. Locked islands are no longer asked for. Your Board shows the list."},
+    {v:2.2,key:"weekvoid",ic:"🔐",t:"Last week (7 to 13 December) does not count, because it asked for locked islands. The gems that melted are back in the Team Vault. Win this week by Sunday 9 pm to open them with +25%!"},
+    {v:2.2,key:"sound",ic:"🔊",t:"Sound is here! "+R+" asked for it. Right answers, round finishes and golden islands have their own sounds. The 🔊 button above every question (and in Profile) turns it off."},
+    {v:2.2,key:"matchall",ic:"🔗",t:"Match the following, on every island: tap 🔗 on the Map or after a round. "+R+" asked for this too. It is quick revision: no points, and it never counts against you."},
+    {v:2.2,key:"install",ic:"📲",t:"AcadaBee can live on your home screen now. It opens like an app, loads faster and even starts without internet."},
     {v:2.11,key:"dadsteps",ic:"👟",t:"Dad's steps now count Monday to Sunday, like your week. His average goes on the Board on Monday morning, and the Team Vault waits for it: nothing melts while it waits."},
     {v:2.1,key:"asks",ic:"🛠️",t:"You asked, we built it! Your three asks from the rewards list are live."},
     {v:2.1,key:"golden2",ic:"🌟",t:"Golden = more: a golden island now gives +1,000 ⭐ (that's +1,000 reward points, on top of the daily max) and 1,000 💎. Islands that were already golden got the extra too."},
@@ -822,13 +878,13 @@ class Component extends DCLogic {
     {v:1.3,key:"score",ic:"🎯",t:"After every round you see your % right first time and how long it took ⏱️. "+Z+"'s idea!"},
     {v:1.3,key:"gold",ic:"🌟",t:"Golden islands: a full ring means every question is right once. Get each one right twice to turn it golden. The island shows how many are left, and rounds give you the ones you still need."},
     {v:1.3,key:"dad",ic:"👔",t:"Dad has his own corner now, with his Duolingo and steps goals. He still counts for the Team Vault!"}].filter(x=>x.v>seen)}
-  practiceMsg(w){const L=this.L;return {prelaunch:"🧪 Practice round: Season 1 starts "+L.fmtDay(L.LAUNCH)+". No ⭐ or 💎 yet.",sleep:"🌙 The hive is sleeping (10 pm–6 am): practice only, no ⭐ or 💎.",cap:"🛑 "+L.DAY_CAP+" rounds today! Practice only now: no more ⭐ or 💎 today.",max:"✋ Daily max: "+L.nfmt(L.DAY_PTS_MAX)+" points today! The rest of today is practice (no ⭐ or 💎). Rest that brain and come back tomorrow 🧠",clock:"⏰ This device's date, time or time zone doesn't match India time. Fix it in Settings to earn points; until then it's practice."}[w]||""}
+  practiceMsg(w){const L=this.L;return {offline:"📡 Can't reach the hive (no internet?): practice round. What you master is saved, but ⭐, 💎 and the day played need the internet.",prelaunch:"🧪 Practice round: Season 1 starts "+L.fmtDay(L.LAUNCH)+". No ⭐ or 💎 yet.",sleep:"🌙 The hive is sleeping (10 pm–6 am): practice only, no ⭐ or 💎.",cap:"🛑 "+L.DAY_CAP+" rounds today! Practice only now: no more ⭐ or 💎 today.",max:"✋ Daily max: "+L.nfmt(L.DAY_PTS_MAX)+" points today! The rest of today is practice (no ⭐ or 💎). Rest that brain and come back tomorrow 🧠",clock:"⏰ This device's date, time or time zone doesn't match India time. Fix it in Settings to earn points; until then it's practice."}[w]||""}
   isHindi(id){return this.L.HINDI_ISLANDS.includes(id)}
   addGems(s,n,why){const t=this.L.today();s.gems=s.gems||[];s.gems.push({w:this.L.mondayOf(t),d:t,n,why})}
   isGolden(p,Lx){const g=this.progOf(p),ip=g&&g.isl[Lx.id];if(!ip||!Lx.qs.length)return false;return Lx.qs.every(Q=>ip.q&&ip.q[Q.id]&&(ip.q[Q.id].ok||0)>=2)}
   goldenOf(p){const r=this.load("ab_"+p,null);return (r&&r.season===this.L.SEASON&&r.golden)||[]}
   startLesson(Lx){const round=this.pickRound(Lx);if(!round.length){this.toast("No questions on this island yet");return}
-    const why=this.practiceWhy(this.state.player);
+    const why=this.practiceWhy(this.state.player);this.snd("go");
     this.setState({lesson:Lx,qi:0,earned:0,newPts:0,revCount:0,roundLog:[],roundStart:Date.now(),round,order:this.L.shuffle([0,1,2,3].slice(0,round[0].o.length)),attempted:false,hintUsed:false,firstWrong:0,stung:false,practice:why,dimmed:[],fb:null,wrongFlash:null,nextOn:false,learnOpen:false,screen:"lesson"},()=>{window.scrollTo(0,0);if(why)this.toast(this.practiceMsg(why))})}
   isScored(Q){const s=this.islP(this.PG(),this.state.lesson.id).q[Q.id];return !!(s&&s.sc)}
   learnFor(Q){const S=this.state;return (S.lesson&&this.D.LEARN[S.lesson.id]&&Q&&this.D.LEARN[S.lesson.id][Q.c])||null}
@@ -838,9 +894,10 @@ class Component extends DCLogic {
     if(i===Q.a){let pts=fresh?((S.attempted||S.hintUsed)?Math.round(Q.p/2):Q.p)*mult:0;if(S.practice)pts=0;
       const h=pts?("Correct! +"+pts+" ⭐"+(mult>1?" (Hindi ×2)":"")):(fresh&&S.practice?"Correct! (practice: no points)":"Correct! 🧠 (revision: no new points)");
       this.setState(s=>({earned:s.earned+pts,newPts:s.newPts+pts,revCount:s.revCount+(fresh?0:1),roundLog:[...s.roundLog,{id:Q.id,ok:!s.attempted,pts}],nextOn:true,nextLabel:last?"Finish! 🎉":"Next →",wrongFlash:null,fb:{kind:"good",h,t:Q.why,learn}}));
-      this.burst(btn,14,false);
+      this.burst(btn,14,false);this.snd((S.attempted||S.hintUsed)?"half":"good");
     }else{
       this.setState({wrongFlash:i});setTimeout(()=>this.setState({wrongFlash:null}),420);
+      this.snd(!S.attempted&&S.firstWrong+1>=L.STING_AT?"sting":"bad");
       if(!S.attempted){const fw=S.firstWrong+1;
         if(fw>=L.STING_AT){this.setState(s=>({attempted:true,firstWrong:fw,stung:true,dimmed:[...s.dimmed,i],roundLog:[...s.roundLog,{id:Q.id,ok:false,pts:0,miss:true}],nextOn:true,nextLabel:"See your round",fb:{kind:"hint",h:"🐝 Ouch! "+L.STING_AT+" wrong first tries: the bee stings. Round over.",t:"The answer was: "+Q.o[Q.a]+". "+Q.why+" Your points from this round stay.",learn}}));return}
         this.setState(s=>({attempted:true,firstWrong:fw,dimmed:[...s.dimmed,i],fb:{kind:"hint",h:(fresh&&!S.practice?"Hmm, try once more (half points)":"Hmm, try once more")+" · 🐝 "+fw+"/"+L.STING_AT,t:"Hint: "+Q.hint,learn:false}}))}
@@ -850,22 +907,24 @@ class Component extends DCLogic {
   hintQ(){const S=this.state,Q=S.round[S.qi];if(!Q||S.nextOn)return;if(S.attempted||S.hintUsed){this.toast("The clue is already showing 👇");return}
     const fresh=!this.isScored(Q);this.setState({hintUsed:true,fb:{kind:"hint",h:"❓ Clue"+(fresh&&!S.practice?" (this question now gives half points)":""),t:Q.hint,learn:false}})}
   nextQ(){const S=this.state;if(S.stung){this.finishLesson();return}const qi=S.qi+1;if(qi<S.round.length){this.setState({qi,order:this.L.shuffle([0,1,2,3].slice(0,S.round[qi].o.length)),attempted:false,hintUsed:false,dimmed:[],fb:null,nextOn:false,wrongFlash:null},()=>window.scrollTo(0,0))}else this.finishLesson()}
-  saveProgress(){const S=this.state,g=this.PG(),ip=this.islP(g,S.lesson.id),t=this.L.today();
+  saveProgress(){const S=this.state,g=this.PG(),ip=this.islP(g,S.lesson.id),t=this.L.today(),allM=()=>S.lesson.qs.length>0&&S.lesson.qs.every(Q=>ip.q[Q.id]&&ip.q[Q.id].m),was=allM();
     S.roundLog.forEach(r=>{const s=ip.q[r.id]||(ip.q[r.id]={seen:0,ok:0,miss:0});s.seen++;s.last=t;if(r.ok){s.ok++;s.m=1}else if(r.miss){s.miss++}if(r.pts>0)s.sc=1});
-    ip.rounds++;if(!ip.firstDone)ip.firstDone=t;ip.lastDone=t;ip.days=ip.days||{};if(!S.stung)ip.days[t]=(ip.days[t]||0)+1;else{ip.stung=ip.stung||{};ip.stung[t]=(ip.stung[t]||0)+1}
+    /* a round without internet is practice (v2.2): what was mastered is kept, but it is not a day played and not a round on this week's islands */
+    ip.rounds++;if(!ip.firstDone)ip.firstDone=t;ip.lastDone=t;ip.days=ip.days||{};if(S.stung){ip.stung=ip.stung||{};ip.stung[t]=(ip.stung[t]||0)+1}else if(S.practice==="offline"){ip.off=ip.off||{};ip.off[t]=(ip.off[t]||0)+1}else ip.days[t]=(ip.days[t]||0)+1;
+    if(!was&&allM())ip.fullAt=t; /* v2.2: the day this island became fully mastered */
     this.store("ab_prog_"+S.player,g);
-    const db=S.db;if(db){try{Promise.resolve(db.doc("progress/"+S.player).set({p:S.player,name:this.L.NAMES[S.player],updatedAt:Date.now(),prog:g})).catch(()=>{})}catch(e){}}
+    this.pushProg(g);
     return ip}
   finishLesson(){
     const S=this.state,L=this.L,p=S.player,lesson=S.lesson,s=this.P(),t=L.today(),ex=[],pr=S.practice;if(p!=="dad")this.goldFix(s);
-    const before=L.levelOf(s.points).n,g0=(s.gems||[]).reduce((a,g)=>a+g.n,0),tb=p!=="dad"?this.rwTodayPts(p):0,firstToday=s.lastDay!==t;let gp=0,rare=null;
+    const before=L.levelOf(s.points).n,g0=(s.gems||[]).reduce((a,g)=>a+g.n,0),tb=p!=="dad"?this.rwTodayPts(p):0,firstToday=s.lastDay!==t,off=pr==="offline";let gp=0,rare=null;
     s.points+=S.newPts;
     if(S.newPts>0){s.pd=s.pd||{};s.pd[t]=(s.pd[t]||0)+S.newPts;const ks=Object.keys(s.pd).sort();while(ks.length>150)delete s.pd[ks.shift()]}
     this.saveProgress();
     /* golden = more (v2.1): +GOLD_PTS points (the hive credits them as reward points on top of the daily max) and GEMS.golden gems; the level check below includes them */
     if(!pr&&!(s.golden||[]).includes(lesson.id)&&this.isGolden(p,lesson)){s.golden=[...(s.golden||[]),lesson.id];gp=L.GOLD_PTS;s.points+=gp;if(p!=="dad")s.gold=(s.gold||0)+1;this.addGems(s,L.GEMS.golden,"golden");ex.push("🌟 "+lesson.title+" is now GOLDEN! +"+L.nfmt(gp)+" ⭐ and +"+L.nfmt(L.GEMS.golden)+" 💎")}
-    if(!S.stung)s.fr=(s.fr||0)+1;
-    if(!S.stung&&s.lastDay!==t){
+    if(!S.stung&&!off)s.fr=(s.fr||0)+1;
+    if(!S.stung&&!off&&s.lastDay!==t){
       if(!s.lastDay)s.streak=1;
       else{const gap=[];for(let d=L.addDays(s.lastDay,1);d<t;d=L.addDays(d,1))gap.push(d);const sick=this.sickOf(p),need=gap.filter(d=>!sick[d]);
         if(need.length<=(s.freezers||0)){if(need.length){s.freezers-=need.length;s.frozen=[...(s.frozen||[]),...need].slice(-30);ex.push("🧊 "+(need.length>1?need.length+" freezers":"A freezer")+" saved your streak")}s.streak=(s.streak||0)+1}
@@ -877,16 +936,18 @@ class Component extends DCLogic {
       if(!S.stung){const hc=this.isHindi(lesson.id)?2:1;s.cells=(s.cells||0)+hc;if(hc>1)ex.push("🍯 Hindi round: +2 honeycomb cells!");if(s.cells>=L.CELLS_PER_HIVE){s.cells-=L.CELLS_PER_HIVE;s.hives=(s.hives||0)+1;this.addGems(s,L.GEMS.hive,"hive");ex.push("🍯 Full hive! +"+L.nfmt(L.GEMS.hive)+" 💎")}}}
     if(this.state.db&&p!=="dad"&&L.today()>=L.RW.from&&L.today()<=L.RW.to){const cred=Math.min(S.newPts,Math.max(0,L.DAY_PTS_MAX-tb));
       if(cred>0)ex.push("🎁 +"+L.nfmt(cred)+" reward points");if(S.newPts>0&&tb+S.newPts>=L.DAY_PTS_MAX)ex.push("✋ That's the daily max of "+L.nfmt(L.DAY_PTS_MAX)+" points. The rest of today is practice. Great work!");
-      if(!S.stung&&firstToday&&!this.sleeping())ex.push("📅 +"+L.RW.dayPts+" reward points for playing today");if(gp>0)ex.push("🎁 +"+L.nfmt(gp)+" reward points for going golden, on top of the daily max")}
+      if(!S.stung&&!off&&firstToday&&!this.sleeping())ex.push("📅 +"+L.RW.dayPts+" reward points for playing today");if(gp>0)ex.push("🎁 +"+L.nfmt(gp)+" reward points for going golden, on top of the daily max")}
     if(!pr&&!S.stung&&p!=="dad"){rare=this.rareRoll(s);if(rare)ex.push("✨ RARE FIND: the "+rare.n+"! Only 1 in 100 rounds")}
+    if(off)ex.push("📡 What you mastered is saved on this device and goes to the hive by itself when the internet is back.");
     const gNew=(s.gems||[]).reduce((a,g)=>a+g.n,0)-g0;if(gNew>0)ex.push("🔐 +"+L.nfmt(gNew)+" 💎 wait in the Team Vault until Sunday 9 pm");
-    this.saveP(s);this.actRound();
+    if(!off)this.saveP(s); /* without the hive the player's score is not touched at all */
+    this.actRound();
     const done=Object.assign({},S.done,{[lesson.id]:true});this.store("ab_done_"+p+"_"+t,done);
     const m=this.masteredCount(lesson),tw=this.twiceCount(lesson),gdn=(s.golden||[]).includes(lesson.id),ord=this.mapOrder(p),i=ord.findIndex(x=>x.id===lesson.id);
     const title=S.stung?"Ouch! The bee stung 🐝":pr?"Practice round 🧪":"Island cleared! 🏝️";
     const msg=(pr?this.practiceMsg(pr).replace(/^\S+ /,""):S.stung?"Round over after "+L.STING_AT+" wrong first tries. Points earned stay, but a stung round doesn't count as a day played: finish a full round today!":S.newPts>0?"new points in the hive":"revision round: brain points only 🧠")+" · "+m+"/"+lesson.qs.length+" mastered"+(!gdn&&lesson.qs.length&&m>=lesson.qs.length?" · 🌟 "+tw+"/"+lesson.qs.length+" right twice for golden":"")+" · streak "+s.streak+" 🔥";
     const secs=Math.max(1,Math.round((Date.now()-(S.roundStart||Date.now()))/1000)),okN=S.roundLog.filter(r=>r.ok).length,ansN=S.roundLog.length||1;
-    this.setState({done,donePts:"+"+S.newPts,doneTitle:title,doneMsg:msg,donePct:Math.round(okN*100/ansN)+"% right first time",doneTime:secs<60?secs+" sec":Math.floor(secs/60)+":"+String(secs%60).padStart(2,"0")+" min",doneExtras:ex.map((x,k)=>({key:k,t:x})),doneNav:{prev:i>0?ord[i-1]:null,next:(i>=0&&i<ord.length-1)?ord[i+1]:null},screen:"done"},()=>{window.scrollTo(0,0);this.unlocked(p,true);if(!S.stung)this.bigCelebrate();if(rare)setTimeout(()=>this.showRare(rare),1400)});
+    this.setState({done,donePts:"+"+S.newPts,doneTitle:title,doneMsg:msg,donePct:Math.round(okN*100/ansN)+"% right first time",doneTime:secs<60?secs+" sec":Math.floor(secs/60)+":"+String(secs%60).padStart(2,"0")+" min",doneExtras:ex.map((x,k)=>({key:k,t:x})),doneNav:{prev:i>0?ord[i-1]:null,next:(i>=0&&i<ord.length-1)?ord[i+1]:null},screen:"done"},()=>{window.scrollTo(0,0);this.unlocked(p,true);if(!S.stung){this.bigCelebrate();this.snd(ex.some(x=>/^(🌟|⬆️|🎁 Treasure|🍯 Full hive)/.test(x))?"gold":"done")}if(rare)setTimeout(()=>this.showRare(rare),1400)});
   }
 
   /* golden = more (v2.1): islands that turned golden before v2.1 get the new bonus once. gold = golden islands that got the points; the hive reads it */
@@ -897,7 +958,7 @@ class Component extends DCLogic {
   rareRand(){if(window.__abRare!=null)return +window.__abRare;try{return crypto.getRandomValues(new Uint32Array(1))[0]/4294967296}catch(e){return Math.random()}}
   rareRoll(s){const L=this.L,have=s.rare||[],left=L.RARE.filter(x=>!have.includes(x.k));if(!left.length||this.rareRand()>=L.RARE_CHANCE)return null;const x=left[Math.min(left.length-1,Math.floor(this.rareRand()*left.length))];s.rare=[...have,x.k];return x}
   showRare(x){if(!x)return;if(this.state.screen==="lesson"){this.toast("✨ Rare find: the "+x.n+"! It's in your Profile.");return}
-    this.setState({rareOn:true,rareItem:x,toast:null},()=>setTimeout(()=>{const r=this.rootRef.current,el=r&&r.querySelector('[data-rare-hero="1"]');if(el){this.burst(el,80,true,true);setTimeout(()=>this.burst(el,60,true,true),650)}},250))}
+    this.snd("gold");this.setState({rareOn:true,rareItem:x,toast:null},()=>setTimeout(()=>{const r=this.rootRef.current,el=r&&r.querySelector('[data-rare-hero="1"]');if(el){this.burst(el,80,true,true);setTimeout(()=>this.burst(el,60,true,true),650)}},250))}
   rareVals(){const L=this.L,S=this.state,x=S.rareItem||{},p=S.player,av=Object.assign({},L.AV_DEFAULT,this.load("ab_av_"+p,null)||{}),n=(this.P(p).rare||[]).length;
     return {rareName:x.n||"",rareAv:L.avatarURL(Object.assign({},av,{[x.slot]:x.k})),rareAlt:"Your bee wearing the "+(x.n||"rare item"),rareCount:n+" of "+L.RARE.length+" rare finds",
       rareWear:()=>{const a=Object.assign({},av,{[x.slot]:x.k,t:Date.now()});this.store("ab_av_"+p,a);try{this.syncUp(this.P())}catch(e){}this.setState({rareOn:false});this.toast("😎 Looking sharp in your "+x.n+"!")},
@@ -909,6 +970,29 @@ class Component extends DCLogic {
   askVals(){const a=this.state.ask||{},p=this.state.player;return {askTitle:a.title||"A quick ask",askText:a.text||"",askItems:(a.items||[]).map((t,i)=>({key:"a"+i,t})),askYesLabel:a.yes||"👍 OK",
     askYes:()=>{const s=this.P(p);s.asksDone=[...(s.asksDone||[]),a.id];this.saveP(s);this.setState({askOn:false});this.toast(a.thanks||"🙌 Thanks!")},
     askLater:()=>{this.setState({askOn:false,askLater:a.id});this.toast("OK, I'll ask again next time")}}}
+  /* v2.2 install: Chrome on Android (and on computers) offers the app for the home screen; site.js keeps the browser's offer in window.__abInstall.
+     iPhones and iPads have no such offer, so they get the two taps to do it by hand. Nothing shows once the app runs from the home screen */
+  instVals(){const st=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true,can=!!window.__abInstall,ua=navigator.userAgent||"";
+    const ios=/iPhone|iPad|iPod/.test(ua)&&!st,hide=this.load("ab_inst_hide",0)>Date.now()-7*864e5,on=!st&&(can||ios)&&!hide;
+    return {instOn:on,instCan:can,instIos:!can&&ios,instT:can?"Put AcadaBee on this home screen":"Put AcadaBee on your home screen",
+      instS:can?"It opens like an app, loads faster and starts even without internet.":"Tap the Share button, then “Add to Home Screen”. It opens like an app and starts even without internet.",
+      instGo:()=>{const e=window.__abInstall;if(!e)return;try{e.prompt();Promise.resolve(e.userChoice).then(r=>{if(r&&r.outcome==="accepted"){window.__abInstall=null;this.toast("📲 Installing AcadaBee…")}this.forceUpdate()},()=>{})}catch(x){}},
+      instLater:()=>{this.store("ab_inst_hide",Date.now());this.forceUpdate()}}}
+  /* v2.2 sound: short tones made in the browser (no files to download, so it also works offline). One switch, saved on this device (ab_snd).
+     Each note is [pitch in Hz, start in s, length in s, wave, loudness]. _sndN counts what was played (used by the tests) */
+  sndOn(){try{return localStorage.getItem("ab_snd")!=="0"}catch(e){return this.MEM.ab_snd!=="0"}}
+  sndToggle(){const on=!this.sndOn();this.MEM.ab_snd=on?"1":"0";try{localStorage.setItem("ab_snd",on?"1":"0")}catch(e){}this.forceUpdate();if(on)this.snd("good");this.toast(on?"🔊 Sound is on":"🔇 Sound is off")}
+  sndNotes(kind){const T="triangle";return {go:[[523,0,.07,T,.3],[784,.07,.1,T,.3]],good:[[659,0,.09,T,.38],[988,.09,.18,T,.38]],half:[[659,0,.16,T,.32]],
+    bad:[[311,0,.14,T,.34],[233,.12,.22,T,.34]],sting:[[196,0,.09,"sawtooth",.2],[185,.1,.09,"sawtooth",.2],[165,.2,.22,"sawtooth",.2]],pair:[[784,0,.1,T,.34]],
+    done:[[523,0,.11,T,.34],[659,.11,.11,T,.34],[784,.22,.11,T,.34],[1047,.33,.32,T,.38]],
+    gold:[[523,0,.1,T,.34],[659,.1,.1,T,.34],[784,.2,.1,T,.34],[1047,.3,.14,T,.36],[1319,.44,.14,T,.34],[1568,.58,.14,T,.34],[2093,.72,.45,"sine",.3]]}[kind]}
+  snd(kind){const N=this.sndNotes(kind);if(!N||!this.sndOn())return;this._sndN=this._sndN||{};this._sndN[kind]=(this._sndN[kind]||0)+1;
+    try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ac=this._ac||(this._ac=new AC());if(ac.state==="suspended"&&ac.resume)ac.resume();
+      if(!this._acOut){this._acOut=ac.createGain();this._acOut.gain.value=0.9;this._acOut.connect(ac.destination)}
+      const t0=ac.currentTime+0.02;N.forEach(([f,at,dur,type,vol])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t0+at);
+        g.gain.setValueAtTime(0.0001,t0+at);g.gain.exponentialRampToValueAtTime(vol,t0+at+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t0+at+dur);
+        o.connect(g);g.connect(this._acOut);o.start(t0+at);o.stop(t0+at+dur+0.03)})}catch(e){}}
+  sndVals(){const on=this.sndOn();return {sndTap:()=>this.sndToggle(),sndIsOn:on,sndIc:on?"🔊":"🔇",sndLabel:on?"Sound is on. Tap to turn it off":"Sound is off. Tap to turn it on",sndT:on?"Sound: on":"Sound: off"}}
   /* confetti + bee */
   calm(){const p=this.state.player;if(p&&this.L&&this.upcomingExams(p).length&&this.examWeek(p))return true;return (this.props.motion??"game-like")==="calm"||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)}
   burst(el,n,big,force){
@@ -929,9 +1013,15 @@ class Component extends DCLogic {
   /* hive sync (optional) */
   roleKey(){const r=window.ACADABEE_ROLE;return (r==="p1"||r==="p2"||r==="dad")?r:null}
   async initDb(){let db=null;try{db=await (window.claude&&window.claude.use?window.claude.use("db"):null)}catch(e){db=null}
-    this.setState({db});const rk=this.roleKey();if(rk&&this.state.screen==="pick"&&!this.state.player)this.pick(rk);if(!db)return;await this.loadSnap();await this.pullNotes();await this.pullWishes();await this.pullRewards();await this.fetchBoard();this.announceNotes()}
+    this.setState({db});const rk=this.roleKey();if(rk&&this.state.screen==="pick"&&!this.state.player)this.pick(rk);if(!db)return;await this.loadSnap();await this.pullNotes();await this.pullWishes();await this.pullRewards();await this.fetchBoard();this.keepWins();this.announceNotes()}
   async pullWishes(){const db=this.state.db;if(!db)return;try{const snap=await db.collection("wishes").get();const m={};snap.forEach(d=>{const n=d.data();if(n&&n.id)m[n.id]=n});this.setState({dbWishes:m})}catch(e){}}
-  async syncUp(s){const S=this.state;if(!S.db||!S.player)return;try{await S.db.doc("players/"+S.player).set(Object.assign({},s,{p:S.player,name:this.L.NAMES[S.player],av:this.load("ab_av_"+S.player,null),updatedAt:s.updatedAt||Date.now()}))}catch(e){}}
+  async syncUp(s){const S=this.state;if(!S.db||!S.player)return;try{await S.db.doc("players/"+S.player).set(Object.assign({},s,{p:S.player,name:this.L.NAMES[S.player],av:this.load("ab_av_"+S.player,null),updatedAt:s.updatedAt||Date.now()}));if(this.load("ab_unsynced_"+S.player,0))this.store("ab_unsynced_"+S.player,0)}catch(e){this.store("ab_unsynced_"+S.player,1)}}
+  /* v2.2: a save that could not reach the hive (no internet) is remembered and sent again when the hive is back. The rows are whole states, so sending again is safe */
+  pushProg(g){const S=this.state,p=S.player;if(!S.db||!p)return;try{Promise.resolve(S.db.doc("progress/"+p).set({p,name:this.L.NAMES[p],updatedAt:Date.now(),prog:g||this.PG()})).then(()=>{if(this.load("ab_unsyncedg_"+p,0))this.store("ab_unsyncedg_"+p,0)},()=>{this.store("ab_unsyncedg_"+p,1)})}catch(e){}}
+  flushUnsynced(){const p=this.state.player;if(!this.state.db||!p||this.offNow())return;if(this.load("ab_unsynced_"+p,0))this.syncUp(this.P());if(this.load("ab_unsyncedg_"+p,0))this.pushProg()}
+  /* v2.2: no hive right now (no internet, or this device has not been able to read the hive since it opened). Rounds are then practice only:
+     nothing in the player's score changes on the device, so there is nothing that could later disagree with the hive */
+  offNow(){return !!this.state.db&&(navigator.onLine===false||window.__abSync===false)}
   async loadSnap(){const db=this.state.db;if(!db)return;const snap={progress:{},dadlog:null},N=this.L.NAMES;
     try{const s=await db.collection("progress").get();s.forEach(d=>{const x=d.data();const k=(x&&x.p&&(x.p in N))?x.p:Object.keys(N).find(n=>N[n]===(x&&x.name));if(k&&x.prog&&x.prog.isl)snap.progress[k]=x.prog})}catch(e){}
     try{const s=await db.collection("dadlog").get();s.forEach(d=>{const x=d.data();if(x&&x.duo)snap.dadlog=x})}catch(e){}
@@ -996,23 +1086,27 @@ class Component extends DCLogic {
   weekOf(mon){const L=this.L,end=L.addDays(mon,6),start=mon<L.LAUNCH?L.LAUNCH:mon,days=[];for(let d=start;d<=end;d=L.addDays(d,1))days.push(d);return {t:L.addDays(end,1),start,end,days,practice:false,mon,final:true}}
   launchWeekend(W){return W.start===this.L.LAUNCH&&W.days.length<=2}
   requiredIslandsFor(p,W){const L=this.L,live=this.liveIslands(p);if(this.launchWeekend(W))return [];if(!W.final)return this.requiredIslands(p);
-    const ex=L.EXAMS[p]||[];if(!ex.some(x=>x.d>=W.start))return live;const ids=new Set(ex.filter(x=>x.d>W.end).flatMap(x=>x.isl));return live.filter(Lx=>ids.has(Lx.id))}
+    const ex=L.EXAMS[p]||[];if(!ex.some(x=>x.d>=W.start))return this.weekOpenList(p,W);const ids=new Set(ex.filter(x=>x.d>W.end).flatMap(x=>x.isl));return live.filter(Lx=>ids.has(Lx.id))}
   boyStatus(p,W){const rbd=this.roundsByDay(p),sick=this.sickOf(p),has=!!this.progOf(p),past=W.days.filter(d=>d<W.t),played=W.days.filter(d=>(rbd[d]||0)>0),missed=past.filter(d=>!((rbd[d]||0)>0)&&!sick[d]);
     const total=W.days.reduce((s,d)=>s+(rbd[d]||0),0),extras=Math.max(0,total-played.length),need=2*missed.length,done=this.islandsPlayed(p,W.start,W.end),
       g=this.islandGoal(p,W),doneReq=g.list.filter(Lx=>done.includes(Lx.id)).length,togo=Math.max(0,g.need-doneReq),left=togo?g.list.filter(Lx=>!done.includes(Lx.id)):[];
     return {has,rbd,sick,missed,need,extras,makeupOK:extras>=need,left,togo,goalN:g.need,doneReq:Math.min(doneReq,g.need),half:g.half,ok:extras>=need&&togo===0}}
-  /* exam weeks (v1.6): half of the islands of the papers still ahead, any of them; other weeks: every required island */
+  /* exam weeks (v1.6): half of the islands of the papers still ahead, any of them; other weeks (v2.2): every island on weekOpenList */
   islandGoal(p,W){const list=this.requiredIslandsFor(p,W),half=list.length>1&&(this.L.EXAMS[p]||[]).some(x=>x.d>=W.start);return {list,half,need:half?Math.ceil(list.length/2):list.length}}
-  teamWeekStatus(W){const z=this.boyStatus("p1",W),r=this.boyStatus("p2",W),d=this.dadStatus(W);if(!z.has||!r.has)return "unknown";
+  teamWeekStatus(W){if(W.final){if(this.L.VOID_WEEKS.includes(W.mon))return "void";if(this.wonSaved().includes(W.mon))return "ok"}
+    const z=this.boyStatus("p1",W),r=this.boyStatus("p2",W),d=this.dadStatus(W);if(!z.has||!r.has)return "unknown";
     if(!d.old&&d.pending)return (z.ok&&r.ok&&!d.missed.length)?"unknown":"missed";return (z.ok&&r.ok&&d.ok)?"ok":"missed"}
   dadStepsWait(W){const d=this.dadStatus(W);return !d.old&&d.pending}
   vault(p){const L=this.L,raw=this.load("ab_"+p,null),s=(raw&&raw.season===L.SEASON)?raw:L.freshSeason(),byW={};(s.gems||[]).forEach(g=>{byW[g.w]=(byW[g.w]||0)+g.n});
-    const now=new Date(),cur=L.mondayOf(L.today());let mon=L.mondayOf(L.LAUNCH),carry=0,wallet=0,melted=0,jars=0,last=null;
-    while(mon<=cur){const end=L.addDays(mon,6),dl=L.parseISO(end);dl.setHours(L.VAULT_HOUR,0,0,0);const gw=byW[mon]||0;
-      if(now>=dl){const st=this.teamWeekStatus(this.weekOf(mon));last=st;if(st==="ok"){const open=gw+carry;wallet+=open+(mon>=L.TEAM25_FROM?Math.round(open*L.TEAM_BONUS):Math.max(open,L.GEMS.team));jars++;carry=0}else if(st==="unknown"){carry+=gw}else{melted+=carry;carry=gw}}
-      else carry+=gw;
+    const now=new Date(),cur=L.mondayOf(L.today());let mon=L.mondayOf(L.LAUNCH),carry=0,wallet=0,melted=0,jars=0,last=null,hold=0;
+    /* v2.2: a void week's gems (hold) join the next counted week, so they neither open nor melt on the void week's account */
+    while(mon<=cur){const end=L.addDays(mon,6),dl=L.parseISO(end);dl.setHours(L.VAULT_HOUR,0,0,0);const gw0=byW[mon]||0;
+      if(now>=dl){const st=this.teamWeekStatus(this.weekOf(mon));last=st;
+        if(st==="void")hold+=gw0;
+        else{const gw=gw0+hold;hold=0;if(st==="ok"){const open=gw+carry;wallet+=open+(mon>=L.TEAM25_FROM?Math.round(open*L.TEAM_BONUS):Math.max(open,L.GEMS.team));jars++;carry=0}else if(st==="unknown"){carry+=gw}else{melted+=carry;carry=gw}}}
+      else{carry+=gw0+hold;hold=0}
       mon=L.addDays(mon,7)}
-    return {wallet:Math.max(0,wallet-(s.spent||0)),pending:carry,melted,jars,last}}
+    return {wallet:Math.max(0,wallet-(s.spent||0)),pending:carry+hold,melted,jars,last}}
   teamJars(){const v=this.vault("dad"),spent=this.wishesAll().filter(w=>w.done).reduce((a,w)=>a+(w.price||0),0);return {earned:v.jars,left:Math.max(0,v.jars-spent)}}
   dadStatus(W){const L=this.dadLog(),past=W.days.filter(d=>d<W.t),missed=past.filter(d=>!L.duo[d]);
     if(W.start<this.L.DAD_RULE_FROM){const rbd=this.roundsByDay("dad"),rounds=W.days.reduce((s,d)=>s+(rbd[d]||0),0),need=2*missed.length,tgt=Math.round((L.target||35000)*W.days.length/7/100)*100,steps=L.steps[W.start]||0;
@@ -1083,6 +1177,9 @@ class Component extends DCLogic {
   teamWins(){const now=Date.now();if(this._tw&&now-this._tw.at<1500)return this._tw.v;const L=this.L,cur=L.mondayOf(L.today()),out=[],nd=new Date();let mon=L.mondayOf(L.LAUNCH);
     while(mon<=cur){const dl=L.parseISO(L.addDays(mon,6));dl.setHours(L.VAULT_HOUR,0,0,0);if(nd>=dl&&mon>=L.TEAM25_FROM&&this.teamWeekStatus(this.weekOf(mon))==="ok")out.push(mon);mon=L.addDays(mon,7)}
     this._tw={at:now,v:out};return out}
+  /* v2.2: a won week is saved in each boy's own players row (won), so a later change to the islands or the exam list can never take it back */
+  wonSaved(){const o=new Set();["p1","p2"].forEach(k=>{const r=this.load("ab_"+k,null);((r&&r.season===this.L.SEASON&&r.won)||[]).forEach(m=>o.add(m))});(this.state.dbRows||[]).forEach(r=>((r&&r.won)||[]).forEach(m=>o.add(m)));return [...o]}
+  keepWins(){const p=this.state.player;if(p!=="p1"&&p!=="p2")return;this._tw=null;const s=this.P(p),have=new Set(s.won||[]),add=this.teamWins().filter(m=>!have.has(m));if(!add.length)return;s.won=[...(s.won||[]),...add].sort();this.saveP(s)}
   rw(k){const L=this.L,R=L.RW,sp=this.srvP(k),sick=this.sickOf(k),t=L.today(),s=this.P(k),days=new Set(),pd={};
     if(sp){Object.keys(sp.days||{}).forEach(d=>{if(sp.days[d].played)days.add(d);pd[d]=(sp.days[d].pts||0)+(sp.days[d].gold||0)})}
     else{(s.days||[]).forEach(d=>{if(d>=R.from&&d<=R.to)days.add(d)});Object.assign(pd,s.pd||{})}
@@ -1193,7 +1290,7 @@ class Component extends DCLogic {
   renderVals(){
     const S=this.state;if(!S.ready||!this.L)return {ready:false,isPick:true,isApp:false,rootRef:this.rootRef,fxRef:this.fxRef,beeRef:this.beeRef,zNoAv:true,rNoAv:true,dNoAv:true,pickZ:()=>{},pickR:()=>{},pickD:()=>{}};
     const L=this.L,scr=S.screen,p=S.player,o={ready:true,rootRef:this.rootRef,fxRef:this.fxRef,beeRef:this.beeRef,isPick:scr==="pick",isApp:scr!=="pick",isMap:scr==="map",isLesson:scr==="lesson",isDone:scr==="done",isProfile:scr==="profile",isBoard:scr==="board",isChapters:scr==="chapters",isNote:scr==="note",isNotes:scr==="notes",isShop:scr==="shop",isRewards:scr==="rewards",navOn:["map","board","notes","chapters","profile","shop","rewards"].includes(scr),toast:S.toast,hasToast:!!S.toast,learnOpen:S.learnOpen};
-    o.isMatch=scr==="match";if(o.isMatch)Object.assign(o,this.matchVals());o.matchOn=scr==="map"&&p==="p1";o.matchGo=()=>this.goMatch("");o.matchBack=()=>this.goMap();
+    Object.assign(o,this.sndVals(),this.instVals());o.isMatch=scr==="match";if(o.isMatch)Object.assign(o,this.matchVals());o.matchOn=scr==="map"&&(p==="p1"||p==="p2");o.matchGo=()=>this.goMatchAuto();o.matchBack=()=>this.goMap();o.matchBanS=this.mHasWords(p)?"Every island has a set now, plus your Hindi words. Quick revision, no points.":"Every island has a set of pairs. Quick revision, no points.";o.hasDoneMatch=scr==="done"&&(p==="p1"||p==="p2")&&!!S.lesson&&this.mPool(S.lesson.id).length>=5;o.doneMatch=()=>this.goMatchSet(S.lesson.id);
     o.annOn=!!S.annOn&&!!p;if(o.annOn)Object.assign(o,this.annVals());
     o.rareOn=!!S.rareOn&&!!p;if(o.rareOn)Object.assign(o,this.rareVals());
     o.askOn=!!S.askOn&&!!p&&!S.annOn&&!S.rareOn;if(o.askOn)Object.assign(o,this.askVals());
@@ -1226,8 +1323,8 @@ class Component extends DCLogic {
     {const W=this.weekInfo(),v=this.vault(p),dl=L.parseISO(W.end);dl.setHours(L.VAULT_HOUR,0,0,0);o.showVault=!W.practice&&p!=="dad";
       const lastW=this.dadStepsWeek(),lastWait=lastW&&!W.practice&&this.dadStepsWait(lastW)&&this.teamWeekStatus(lastW)==="unknown";
       if(o.showVault){if(new Date()>=dl&&v.last==="unknown"&&this.dadStepsWait(this.weekOf(W.mon))){o.vIc="⏳";o.vT="Team Vault: "+L.nfmt(v.pending)+" 💎 waiting for Dad's steps";o.vS="Dad's steps for the week go on the Board on Monday morning. If all three of you hit your goals, the vault opens then with a +25% bonus.";o.vToDo="";o.vInk="var(--soft)"}
-        else if(new Date()>=dl){const won=v.last==="ok";o.vIc=won?"🔓":"🔒";o.vT=won?"The Team Vault opened!":"The Team Vault stayed shut";o.vS=won?"Your gems opened with a +25% bonus, and that week's reward points got +25% too 🎁":"Not this week. Win next week to open the vault with a +25% bonus.";o.vToDo="";o.vInk="var(--soft)"}
-        else{const bv=this.boardVals();o.vIc="🔐";o.vT="Team Vault: "+L.nfmt(v.pending)+" 💎 waiting";o.vS=lastWait?"Last week's gems are in here too: that vault opens when Dad's steps for last week are in, on Monday morning. This week's is checked Sunday 9 pm (Dad's steps on Monday morning).":"Checked Sunday 9 pm (Dad's steps on Monday morning). If all three of you hit your goals, these gems and this week's reward points get +25%.";o.vToDo=bv.toDoT;o.vInk=bv.toDoOK?"#7ED957":"var(--ink)"}}
+        else if(new Date()>=dl){const won=v.last==="ok",vd=v.last==="void";o.vIc=won?"🔓":"🔒";o.vT=won?"The Team Vault opened!":vd?"The Team Vault waits":"The Team Vault stayed shut";o.vS=won?"Your gems opened with a +25% bonus, and that week's reward points got +25% too 🎁":vd?"This week doesn't count, so nothing opens and nothing melts. Your "+L.nfmt(v.pending)+" 💎 wait for next week.":"Not this week. Win next week to open the vault with a +25% bonus.";o.vToDo="";o.vInk="var(--soft)"}
+        else{const bv=this.boardVals();o.vIc="🔐";o.vT="Team Vault: "+L.nfmt(v.pending)+" 💎 waiting";o.vS=lastWait?"Last week's gems are in here too: that vault opens when Dad's steps for last week are in, on Monday morning. This week's is checked Sunday 9 pm (Dad's steps on Monday morning).":(L.VOID_WEEKS.includes(L.addDays(W.mon,-7))?"Last week doesn't count, so its gems are still in here. ":"")+"Checked Sunday 9 pm (Dad's steps on Monday morning). If all three of you hit your goals, these gems and this week's reward points get +25%.";o.vToDo=bv.toDoT;o.vInk=bv.toDoOK?"#7ED957":"var(--ink)"}}
       o.goVault=()=>this.goBoard()}
     o.showRw=!!S.db&&p!=="dad";if(o.showRw){const r=this.rw(p);o.rwMapT="🎁 "+L.nfmt(r.bal)+" reward points to spend";o.rwMapS="Today: "+L.nfmt(Math.min(r.today,L.DAY_PTS_MAX))+" / "+L.nfmt(L.DAY_PTS_MAX)+" · trip points "+L.nfmt(r.earned);o.goRw=()=>this.goRewards()}
     o.streakN=s.streak;o.hexes=[];for(let i=6;i>=0;i--){const d=L.daysAgoISO(i);o.hexes.push({key:d,bg:s.days.includes(d)?"linear-gradient(180deg,#FFE680,#FFB800)":"var(--ring)",outline:i===0?"2px dashed var(--acc)":"none"})}
@@ -1324,9 +1421,9 @@ class Component extends DCLogic {
     ["p1","p2"].forEach(k=>{const s=this.boyStatus(k,W),exW=this.examWeek(k),upN=this.upcomingExams(k).length,stats=[];
       if(!s.has){unknown++;stats.push({key:"none",t:"No games from "+L.NAMES[k]+" yet. Scores show here once they play.",c:"var(--soft)"})}
       else{if(s.missed.length){stats.push({key:"mk",t:(s.makeupOK?"✅ Make-up quest done: ":"⚠️ Make-up quest: ")+Math.min(s.extras,s.need)+"/"+s.need+" extra rounds for "+s.missed.length+" missed day"+(s.missed.length>1?"s":""),c:s.makeupOK?"#7ED957":"#FFB347"});if(!s.makeupOK)block(L.NAMES[k],(s.need-s.extras)+" make-up round"+(s.need-s.extras>1?"s":""))}
-        if(s.goalN)stats.push({key:"isl",t:(s.togo?"🏝️ Islands this week: ":(s.half?"✅ Islands done: ":"✅ Every island played: "))+s.doneReq+"/"+s.goalN+(s.togo?(s.half?" · any "+s.togo+" more of: ":" · still to visit: ")+s.left.map(x=>x.title).join(", "):""),c:s.togo?"var(--ink)":"#7ED957"});
+        if(s.goalN)stats.push({key:"isl",t:(s.togo?"🏝️ Islands this week: ":(s.half?"✅ Islands done: ":"✅ This week's islands done: "))+s.doneReq+"/"+s.goalN+(s.togo?(s.half?" · any "+s.togo+" more of: ":" · still to visit: ")+s.left.map(x=>x.title).join(", "):""),c:s.togo?"var(--ink)":"#7ED957"});
         if(s.togo)block(L.NAMES[k],s.togo+" more island"+(s.togo>1?"s":""))}
-      const goal=lw?(W.days.length>1?"play both days":"play today"):(exW?(upN?"play every day + half the "+L.EXAM_NAME+" islands":"play every day ("+L.EXAM_NAME+" papers done! 🎉)"):"play every day + every island");
+      const goal=lw?(W.days.length>1?"play both days":"play today"):(exW?(upN?"play every day + half the "+L.EXAM_NAME+" islands":"play every day ("+L.EXAM_NAME+" papers done! 🎉)"):(s.goalN?"play every day + your "+s.goalN+" open island"+(s.goalN>1?"s":""):"play every day"));
       const du=this.duoOf(k);if(du)stats.push({key:"duol",t:"🦉 Duolingo: "+(du.streak?"🔥 "+du.streak+"-day streak":"no streak right now")+(du.today?" · done today ✓":""),c:"var(--soft)"});
       rows.push(Object.assign(this.avNode(k),{key:k,name:L.NAMES[k]+" · "+goal,dots:dots(d=>(s.rbd[d]||0)>0,!s.has&&p!=="dad",p==="dad"?d=>toggleSick(k,d):null,d=>!!s.sick[d]),stats,isDad:false,tip:p==="dad"?"Dad: tap a day to mark a sick day 🤒 (counts as played).":""}))});
     const ds=this.dadStatus(W),dst=[];

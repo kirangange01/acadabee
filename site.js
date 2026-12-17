@@ -6,6 +6,7 @@
   var CFG = window.ACADABEE_CONFIG || {};
   var configured = !!(CFG.supabaseUrl && CFG.supabaseKey && window.supabase && window.supabase.createClient);
   var base = new URL(".", document.currentScript.src).href;
+  var VQ = window.AB_V ? "?v=" + window.AB_V : ""; /* v2.2 build stamp: the page and the app import the two content files by the same address */
   var client = null, session = null, names = null, mods = null, dbResolve, family = null, role = null;
   var USER_DOMAIN = "@acadabee.com"; /* a username like "sam" signs in as sam@acadabee.com */
   function toEmail(u) { u = String(u || "").trim().toLowerCase(); return u.indexOf("@") >= 0 ? u : (u ? u + USER_DOMAIN : ""); }
@@ -32,7 +33,7 @@
 
   /* ---------- names: tokens {Z} {R} {ZH} {RH} → the family's names ---------- */
   function loadMods() {
-    if (!mods) mods = Promise.all([import(base + "acadabee-data.js"), import(base + "acadabee-lib.js")]).then(function (m) {
+    if (!mods) mods = Promise.all([import(base + "acadabee-data.js" + VQ), import(base + "acadabee-lib.js" + VQ)]).then(function (m) {
       m[1].prepPools(m[0].LESSONS, m[0].BANK); /* question ids come from the tokenised text, so they never depend on names */
       return { D: m[0], L: m[1] };
     });
@@ -96,7 +97,10 @@
         if (!v) return;
         if (col === "players") {
           var loc = lsGet("ab_" + id);
-          if (v.season && (!loc || loc.season !== v.season || (v.updatedAt || 0) > (loc.updatedAt || 0))) {
+          /* v2.2: the hive also wins when it is ahead on anything that only ever grows (points, full rounds, gems earned, gems spent).
+             So a device that was away, whatever its clock says, can never put an older score back over a newer one */
+          var ahead = !!loc && loc.season === v.season && ((v.points || 0) > (loc.points || 0) || (v.fr || 0) > (loc.fr || 0) || (v.spent || 0) > (loc.spent || 0) || (v.gems || []).length > (loc.gems || []).length);
+          if (v.season && (!loc || loc.season !== v.season || (v.updatedAt || 0) > (loc.updatedAt || 0) || ahead)) {
             var c = Object.assign({}, v); delete c.p; delete c.name; delete c.av; lsSet("ab_" + id, c);
           }
           if (v.av) { var la = lsGet("ab_av_" + id); if (!la || (v.av.t || 0) > (la.t || 0)) lsSet("ab_av_" + id, v.av); }
@@ -104,7 +108,8 @@
           var lp = lsGet("ab_prog_" + id); lsSet("ab_prog_" + id, (lp && lp.isl) ? L.mergeProg(lp, v.prog) : v.prog);
         } else if (col === "family" && id === "profile") { names = v; lsSet("ab_family", v); }
       });
-    });
+      window.__abSync = true; /* this device has the hive's latest: rounds can earn points */
+    }).catch(function (e) { window.__abSync = false; throw e; });
   }
   function ready(db) {
     return applyNames(names).then(function () {
@@ -151,23 +156,79 @@
     };
   }
   function whoAmI() {
+    /* v2.2: the answer is remembered on this device (ab_me), so a start without internet still knows whose device this is
+       and which family's hive it writes to once the internet is back */
+    var uid = session.user.id, fromCache = function () { var me = lsGet("ab_me"); if (me && me.u === uid) { family = me.family || uid; role = me.role || null; } else { family = uid; role = null; } };
     return Promise.all([client.rpc("my_family"), client.rpc("my_role")]).then(function (r) {
-      family = (r[0] && !r[0].error && r[0].data) || session.user.id; role = (r[1] && !r[1].error && r[1].data) || null;
-    }, function () { family = session.user.id; role = null; }).then(function () { window.ACADABEE_ROLE = role; });
+      if (!r[0] || r[0].error || !r[1] || r[1].error) return fromCache();
+      family = r[0].data || uid; role = r[1].data || null; lsSet("ab_me", { u: uid, family: family, role: role });
+    }, fromCache).then(function () { window.ACADABEE_ROLE = role; });
   }
   function afterSignIn(fresh) {
     gate("<h1>🐝 AcadaBee</h1><p>Opening the hive…</p>");
-    whoAmI().then(function () { if (fresh) logAuth("in"); }).then(hydrate).then(function () { if (!names || !names.p1) return familyScreen(); return ready(shimDb()); },
-      function () { /* offline or blocked: play on this device, sync later */ names = names || lsGet("ab_family"); ready(shimDb()); });
+    var done = false, t = null, knownNames = lsGet("ab_family"), me = lsGet("ab_me");
+    var go = function (ok) {
+      if (done) { if (ok) window.dispatchEvent(new Event("ab-hydrated")); return; } /* the hive answered after the app had opened: tell the app */
+      done = true; clearTimeout(t);
+      if (ok && (!names || !names.p1)) return familyScreen();
+      if (!ok) names = names || knownNames; /* offline or blocked: open from what this device knows; rounds are practice until the hive answers */
+      ready(shimDb());
+    };
+    /* v2.2: a connection that neither works nor fails must not leave the app on "Opening the hive" for minutes. A device that has been
+       signed in before opens after 8 seconds from what it knows; the hive joins in when it answers */
+    if (knownNames && knownNames.p1 && me && me.u === session.user.id) t = setTimeout(function () {
+      if (done) return; window.__abSync = false; family = me.family || session.user.id; role = me.role || null; window.ACADABEE_ROLE = role; go(false);
+    }, 8000);
+    whoAmI().then(function () { if (fresh) logAuth("in"); }).then(hydrate).then(function () { go(true); }, function () { go(false); });
   }
   function start() {
     if (!configured) { /* not connected yet: everything stays on this device */ applyNames(null).then(function () { dbResolve(null); window.dispatchEvent(new Event("ab-hydrated")); }); return; }
     client = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true } });
     gate("<h1>🐝 AcadaBee</h1><p>Loading…</p>");
     client.auth.getSession().then(function (r) { session = r.data && r.data.session; if (session) afterSignIn(); else signInScreen(); }, function () { signInScreen(); });
-    document.addEventListener("visibilitychange", function () {
-      if (document.visibilityState === "visible" && session) hydrate().then(function () { window.dispatchEvent(new Event("ab-hydrated")); }, function () {});
-    });
+    var busy = false, again = function () {
+      if (document.visibilityState !== "visible" || !session || busy) return; busy = true;
+      hydrate().then(function () { busy = false; window.dispatchEvent(new Event("ab-hydrated")); }, function () { busy = false; });
+    };
+    document.addEventListener("visibilitychange", again);
+    window.addEventListener("online", again); /* v2.2: back online: pull the hive, then the app sends anything it saved while offline */
+    window.addEventListener("offline", function () { window.__abSync = false; window.dispatchEvent(new Event("ab-install")); });
+    setInterval(function () { if (window.__abSync === false) again(); }, 20000); /* no hive yet: keep trying while the app is open */
   }
+  /* ---------- the installed app (v2.2): start without internet, updates, the install button ---------- */
+  (function () {
+    /* Chrome offers "install" through this event. We keep it for the app's own Install button. */
+    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); window.__abInstall = e; window.dispatchEvent(new Event("ab-install")); });
+    window.addEventListener("appinstalled", function () { window.__abInstall = null; lsSet("ab_installed", 1); window.dispatchEvent(new Event("ab-install")); });
+    if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol)) return;
+    var off = false; try { off = localStorage.getItem("ab_nosw") === "1" || /[?&]nosw=1/.test(location.search); } catch (e) {}
+    if (off) { navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }, function () {}); return; }
+    /* A new version is on this device when the saved copy is named after another build stamp than this page's. Then reload, once, when it is safe
+       (never in the middle of a round). Browsers sometimes reinstall the same worker (for example on a reload): the stamp is the same, so nothing happens. */
+    var pending = null, last = Date.now();
+    var safe = function () { var a = window.__ab, s = a && a.state; return !s || ((s.screen === "pick" || s.screen === "map") && !s.annOn && !s.askOn && !s.rareOn && !s.learnOpen); };
+    var tryReload = function () {
+      if (!pending || document.visibilityState !== "visible" || !safe()) return;
+      var target = pending; pending = null;
+      try { if (sessionStorage.getItem("ab_reloaded") === target) return; sessionStorage.setItem("ab_reloaded", target); } catch (e) {}
+      location.reload();
+    };
+    var checkNew = function () {
+      if (!window.caches || !window.AB_V) return;
+      caches.keys().then(function (ks) {
+        var mine = "acadabee-" + window.AB_V, other = ks.filter(function (k) { return k.indexOf("acadabee-") === 0 && k !== mine; });
+        if (other.length && ks.indexOf(mine) < 0) { pending = other[other.length - 1]; tryReload(); }
+      }, function () {});
+    };
+    /* the new worker takes over a moment before it removes the old saved copy, so look again shortly after */
+    navigator.serviceWorker.addEventListener("controllerchange", function () { [0, 1500, 5000, 15000].forEach(function (ms) { setTimeout(checkNew, ms); }); });
+    setInterval(tryReload, 5000);
+    var reg = function () {
+      navigator.serviceWorker.register(base + "sw.js", { scope: base }).then(function (r) {
+        document.addEventListener("visibilitychange", function () { if (document.visibilityState !== "visible") return; checkNew(); if (Date.now() - last > 30 * 60000) { last = Date.now(); r.update().catch(function () {}); } });
+      }, function () {});
+    };
+    if (document.readyState === "complete") reg(); else window.addEventListener("load", reg);
+  })();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
