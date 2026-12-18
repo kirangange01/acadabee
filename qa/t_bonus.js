@@ -25,6 +25,8 @@ const { chromium, server, context, signIn, check, summary, A } = require('./h');
   const first = await A(pg, () => window.__ab.state.ask && window.__ab.state.ask.id);
   check('B1: the queue starts with the first ask not done (the fun-island topics)', first === 'fun-topics-1', first);
   await pg.locator('[data-ask-in="1"] input').first().fill('Football'); await pg.getByRole('button', { name: 'Send my topics' }).click(); await pg.waitForTimeout(700);
+  const chained = await A(pg, () => ({ on: window.__ab.state.askOn, id: window.__ab.state.ask && window.__ab.state.ask.id }));
+  check('B1b: right after the topics are sent, the week\'s prompt follows at once, without a new sign-in (v2.23)', chained.on && chained.id === 'hw-w1', chained);
   await reload(pg, 'p1'); await openAsk(pg);
   const second = await A(pg, () => { const a = window.__ab.state.ask; return a && { id: a.id, text: document.querySelector('[data-ask="1"]').innerText }; });
   check('B2: next time the week\'s writing prompt shows, not last week\'s and not next week\'s', !!second && second.id === 'hw-w1' && /This week · page 1/.test(second.text), second);
@@ -55,6 +57,21 @@ const { chromium, server, context, signIn, check, summary, A } = require('./h');
   const r2 = await A(pg2, () => ({ extra: window.__ab.rw('p2').extra, news: window.__ab.whatsNew().map(x => x.key), task: !!document.querySelector('[data-task="1"]'), rows: !!document.querySelector('[data-bonus-rows="1"]'), line: /Bonus tasks/.test(document.querySelector('[data-screen-label="Rewards"]').innerText) }));
   check('B11: player 2 gets no bonus line, list, task card or What\'s new item', r2.extra === 0 && !r2.task && !r2.rows && !r2.line && !r2.news.includes('bonus'), r2);
 
+  /* v2.23: Later on the first ask brings the next one at once */
+  const LONG = Array.from({ length: 7 }, (_, i) => 'Item ' + (i + 1) + ': a long line of news that wraps onto two or three lines on a small phone, like the welcome card.');
+  S.db.put('asks/p2', { id: 'w-a', title: 'Welcome A', text: 'first card', items: LONG, yes: 'Got it A', next: [{ id: 'w-b', title: 'Welcome B', text: 'second card', items: ['two'], yes: 'Got it B' }] });
+  const c3 = await context(b, { time: T, width: 360, height: 640 }); const pg3 = await c3.newPage(); pg3.on('pageerror', e => errs.push(String(e)));
+  await pg3.goto(S.url); await signIn(pg3, 'two'); await openAsk(pg3); await pg3.waitForTimeout(300);
+  const f3 = await A(pg3, () => window.__ab.state.ask && window.__ab.state.ask.id);
+  const fit = await A(pg3, () => { const d = document.querySelector('[data-ask="1"]'), t = document.getElementById('askTitle').getBoundingClientRect(); const tall = d.scrollHeight > d.clientHeight;
+    d.scrollTop = d.scrollHeight; const y = [...d.querySelectorAll('button')].find(x => /Got it A/.test(x.textContent)).getBoundingClientRect(); return { tall, titleTop: Math.round(t.top), yesBottom: Math.round(y.bottom), vh: innerHeight }; });
+  check('B19: on a 360 x 640 phone a long ask starts at its title and scrolls down to its button (v2.23)', fit.tall && fit.titleTop >= 0 && fit.yesBottom <= fit.vh, fit);
+  await pg3.getByRole('button', { name: 'Later' }).click(); await pg3.waitForTimeout(300);
+  const n3 = await A(pg3, () => ({ on: window.__ab.state.askOn, id: window.__ab.state.ask && window.__ab.state.ask.id }));
+  await pg3.getByRole('button', { name: 'Got it B' }).click(); await pg3.waitForTimeout(600);
+  const e3 = await A(pg3, () => window.__ab.state.askOn), p2row = S.db.get('players/p2') || {};
+  check('B18: Later on the first ask brings the next at once; after it nothing more pops up, and only the second is saved as done', f3 === 'w-a' && n3.on && n3.id === 'w-b' && !e3 && (p2row.asksDone || []).includes('w-b') && !(p2row.asksDone || []).includes('w-a'), { f3, n3, e3, done: p2row.asksDone });
+
   /* Dad: add and remove */
   const cd = await context(b, { time: T }); const pd = await cd.newPage(); pd.on('pageerror', e => errs.push(String(e)));
   await pd.goto(S.url); await signIn(pd, 'dad'); await pd.waitForTimeout(800);
@@ -77,7 +94,7 @@ const { chromium, server, context, signIn, check, summary, A } = require('./h');
   check('B16: player 1\'s device follows: 3,000 after the add, 2,000 after the remove', afterAdd === 3000 && afterDel === 2000, { afterAdd, afterDel });
 
   check('B17: no other write was refused', S.db.denied.filter(d => !(d.by === 'p1' && d.k === 'rewards/bonus')).length === 0, S.db.denied);
-  await c1.close(); await c2.close(); await cd.close(); await S.close(); await b.close();
+  await c1.close(); await c2.close(); await c3.close(); await cd.close(); await S.close(); await b.close();
   check('no page errors', errs.length === 0, errs.slice(0, 5));
-  summary('bonus points and the weekly prompts (v2.22)');
+  summary('bonus points and the queue of asks (v2.22–v2.23)');
 })().catch(e => { console.error(e); process.exit(1); });
