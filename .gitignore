@@ -1,0 +1,4 @@
+node_modules/
+# real play history used by some tests: private, kept with the project notes
+qa/seed.json
+*.png
