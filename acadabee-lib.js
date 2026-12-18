@@ -214,7 +214,7 @@ export const APP_VERSION="2.22";
 export const ACT_DAYS=7,ACT_FROM="2026-11-24",ACT_GAP=5*60*1000;
 export const CELLS_PER_HIVE=20, DAY_CAP=20, STING_AT=3, SLEEP_FROM=22, SLEEP_TO=6, VAULT_HOUR=21;
 export const FREEZER={price:400,max:2};
-export const HINDI_ISLANDS=["z-hindi","z-muha","r-hindi","r-nakli","d-hindi"];
+export const HINDI_ISLANDS=["z-hindi","z-muha","r-hindi","r-nakli","r-onam","r-kavita","d-hindi"];
 export const BADGES={p2:[{ic:"🏅",t:"First to 10,000",s:"Founder badge: the test-app record"}]};
 export const MERCH=[{k:"level5",t:"Reach Level 5 (Forager)",ok:s=>s.points>=10000},{k:"golden3",t:"Turn 3 islands golden",ok:s=>s.golden>=3},{k:"streak30",t:"A 30-day streak",ok:s=>s.bestStreak>=30}];
 export function freshSeason(){return {season:SEASON,points:0,streak:0,bestStreak:0,lastDay:null,days:[],freezers:1,frozen:[],gems:[],spent:0,cells:0,hives:0,golden:[],owned:[],rare:[],lastChest:null,pd:{},fr:0,won:[],updatedAt:0}}
