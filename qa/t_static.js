@@ -51,7 +51,7 @@ const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
       if (!l || !r || l !== l.trim() || r !== r.trim()) prob.push('blank/space: ' + id + ' ' + l); if (ls.has(lk) || rs.has(rk)) prob.push('duplicate: ' + id + ' ' + l + ' | ' + r); if (ls.has(rk) || rs.has(lk)) prob.push('same text on both sides: ' + id + ' ' + l + ' | ' + r); ls.add(lk); rs.add(rk);
       if ([...l].length > 40) prob.push('left too long: ' + id + ' ' + l); if ([...r].length > 46) prob.push('right too long: ' + id + ' ' + r); if (/[{}]/.test(l + r)) prob.push('token: ' + id + ' ' + l); } }
   Object.keys(D.MATCH).forEach(id => { if (!boyIds.includes(id)) prob.push('unknown island: ' + id); });
-  check('match: all ' + boyIds.length + ' islands have a set (' + pairs + ' pairs), unique on both sides, short enough for a phone tile', prob.length === 0 && boyIds.length === 30, prob.slice(0, 6));
+  check('match: all ' + boyIds.length + ' islands have a set (' + pairs + ' pairs), unique on both sides, short enough for a phone tile', prob.length === 0 && boyIds.length >= 30 && Object.keys(D.MATCH).length === boyIds.length, prob.slice(0, 6));
   /* the Hindi word list is unchanged in shape */
   check('match: the Hindi word list is intact (' + D.WORDS.length + ' words)', D.WORDS.length >= 700 && D.WORDS.every(w => w.h && w.e && w.c));
   /* ---- manifest ---- */

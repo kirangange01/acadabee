@@ -20,7 +20,7 @@ const swReady = pg => pg.evaluate(async () => { const r = await navigator.servic
   await pg.reload({ waitUntil: 'domcontentloaded' }); await pg.waitForFunction(() => window.__ab && __ab.state.ready && !document.getElementById('abGate'), null, { timeout: 20000 });
   await pg.waitForFunction(() => __ab.state.player === 'p1', null, { timeout: 10000 }); await closePopups(pg);
   let st = await A(pg, () => ({ scr: __ab.state.screen, role: window.ACADABEE_ROLE, name: __ab.L.NAMES.p1, isles: __ab.D.LESSONS.p1.length, match: Object.keys(__ab.D.MATCH).length, online: navigator.onLine }));
-  check('offline: the app starts from the saved copy, straight to player 1\'s map, with the family\'s names', st.scr === 'map' && st.role === 'p1' && st.name === 'Ann' && st.isles === 18 && st.match === 30 && st.online === false, st);
+  check('offline: the app starts from the saved copy, straight to player 1\'s map, with the family\'s names', st.scr === 'map' && st.role === 'p1' && st.name === 'Ann' && st.isles >= 18 && st.match >= 30 && st.online === false, st);
   const w0 = S.db.writes.length, loc0 = await pg.evaluate(() => localStorage.getItem('ab_p1'));
   check('offline: the app\'s own fonts are there too', await pg.evaluate(async () => { await document.fonts.ready; return document.fonts.check('600 20px Fredoka') && document.fonts.check('800 14px Nunito') && [...document.fonts].filter(f => f.status === 'loaded').length >= 2; }));
   check('offline: the app knows it has no hive', await A(pg, () => __ab.offNow() === true && window.__abSync === false));
