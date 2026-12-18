@@ -34,6 +34,10 @@ SHA-256 fingerprint of the key the app is signed with:
 
 Until the file is in place the app still works; it just shows a thin address bar at the top.
 
+`assetlinks.json` in this branch is that file, ready to copy. The fingerprint in it belongs to the key used for the
+test builds handed out for trying the app on phones. It is not the key for Google Play: when the app goes to Google Play,
+add the fingerprint Google Play shows under App signing (a file may list several).
+
 ## Changing the address or the version
 `tools/gen.js` regenerates the project from the site's own manifest and icons:
 

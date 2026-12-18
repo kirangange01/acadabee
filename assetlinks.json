@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.acadabee.app",
+      "sha256_cert_fingerprints": [
+        "84:DC:B2:54:67:20:77:6E:82:76:C6:29:6E:F4:17:8D:03:C4:9C:95:BD:F7:07:36:00:1A:B8:86:1B:94:1C:6E"
+      ]
+    }
+  }
+]
