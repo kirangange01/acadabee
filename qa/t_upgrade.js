@@ -5,7 +5,8 @@ const fs = require('fs'), cp = require('child_process'); const { chromium, conte
 const NEW = process.env.AB_ROOT || require('path').resolve(__dirname, '..', '..', 'site'), OLD = process.env.AB_OLD || require('path').resolve(__dirname, '..', '..', 'site-old'), LIVE = require('path').join(require('os').tmpdir(), 'ab-live');
 const path = require('path'), verOf = d => (/APP_VERSION="([0-9.]+)"/.exec(fs.readFileSync(path.join(d, 'acadabee-lib.js'), 'utf8')) || [])[1];
 const OLDV = verOf(OLD), NEWV = verOf(NEW), OLDSW = fs.existsSync(path.join(OLD, 'sw.js'));
-const NEWITEMS = (fs.readFileSync(path.join(NEW, 'index.html'), 'utf8').match(new RegExp('\\{v:' + NEWV.replace(/\./g, '\\.') + ',key:', 'g')) || []).length;
+/* the test signs in as player 2, so a What's new item for player 1 only (who:"p1") is not counted */
+const NEWITEMS = (fs.readFileSync(path.join(NEW, 'index.html'), 'utf8').match(new RegExp('\\{v:' + NEWV.replace(/\./g, '\\.') + ',key:"[^"]*",(?!who:"(?!p2")[^"]*")', 'g')) || []).length;
 /* waits until the page runs the given build and its service worker controls it from that build's cache, across at most a reload or two */
 async function settle(pg, stamp) { for (let i = 0; i < 120; i++) { try { const r = await pg.evaluate(async () => ({ v: window.AB_V, ready: !!(window.__ab && window.__ab.state.ready), ctl: !!navigator.serviceWorker.controller, keys: await caches.keys() }));
     if (r.ready && r.v === stamp && r.ctl && r.keys.length === 1 && r.keys[0] === 'acadabee-' + stamp) return r; } catch (e) { } await new Promise(z => setTimeout(z, 250)); } return null; }
