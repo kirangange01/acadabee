@@ -6,7 +6,7 @@ This branch holds what is needed to change the site safely. The site itself is i
 1. Put the site (the `main` branch) in a folder, for example `../site`, and the version that is live now in `../site-old`.
 2. `python3 stamp.py ../site` writes the build stamp into `index.html` and `sw.js`. Run it after the last edit.
 3. `cd qa && npm install && npx playwright install chromium` (once), then
-   `AB_BANNED="name1,name2" ./run-all.sh` runs every check: about 180 of them, in a real browser.
+   `AB_BANNED="name1,name2" ./run-all.sh` runs every check: about 190 of them, in a real browser.
 4. Push only when it says ALL CHECKS PASSED.
 
 ## What the checks cover
@@ -20,7 +20,8 @@ This branch holds what is needed to change the site safely. The site itself is i
 | `t_offline.js` | The service worker: start without internet, practice-only rounds offline, sync when back, updates never interrupt a round, the hive always wins when it is ahead |
 | `t_install.js` | The install card on Android, computers and iPhones; the manifest |
 | `t_small.js` | Everything fits a small phone (360 x 640) |
-| `t_upgrade.js` | A phone with the live version and scores on it gets the new version: nothing is lost |
+| `t_ask.js` | Dad's ask with text boxes (v2.21): the answers become one note, older versions skip it, an ask without boxes works as before |
+| `t_upgrade.js` | A phone with the live version and scores on it gets the new version: nothing is lost, and the new service worker takes over without interrupting. It reads both versions from the two folders |
 
 `srv.js` is a small stand-in for the hosting and the database (three users, the write rules, the reward ledger), so no real account is touched.
 `AB_PREFIX=/acadabee/ ./run-all.sh` serves the site from a sub-folder, like the live address.

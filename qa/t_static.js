@@ -27,7 +27,8 @@ const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
   /* ---- versions ---- */
   const ver = (lib.match(/APP_VERSION="([\d.]+)"/) || [])[1];
   const firstNew = (compJs.match(/whatsNew\(\)\{[^\n]*\n\s*\{v:([\d.]+)/) || [])[1];
-  check('version: library ' + ver + ', the newest "What\'s new" item and the footer agree', !!ver && firstNew === ver && idx.includes('AcadaBee v' + ver + ' · Season 1'), { ver, firstNew });
+  /* a version with nothing new for the boys (2.21: the ask with text boxes speaks for itself) has no "What's new" item, so the newest item may be older, never newer */
+  check('version: library ' + ver + ' and the footer agree, and no "What\'s new" item is newer than the library', !!ver && !!firstNew && parseFloat(firstNew) <= parseFloat(ver) && idx.includes('AcadaBee v' + ver + ' · Season 1'), { ver, firstNew });
   /* ---- stamp and saved-file list ---- */
   const stamp = (idx.match(/window\.AB_V="([0-9a-f]{10})"/) || [])[1], swStamp = (sw.match(/const V = "([0-9a-f]{10})";/) || [])[1];
   check('stamp: index.html and sw.js carry the same build stamp', !!stamp && stamp === swStamp, { stamp, swStamp });
