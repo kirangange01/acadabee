@@ -188,6 +188,9 @@ export const DAY_PTS_MAX=2000, TEAM_BONUS=0.25, TEAM25_FROM="2026-11-23";
 /* v2.2: a team week that does not count, because its island goal asked for locked islands. Its gems wait for the next counted week:
    nothing opens and nothing melts on its account */
 export const VOID_WEEKS=["2026-12-07"];
+/* v2.24 (Kiran, 18 Dec): marksheet grades are typed in when they come, but their points are added only after the final exams,
+   from the day after each boy's last final paper. Until the finals date sheet is in: 13 Mar (last year's finals ended on 12 Mar) */
+export const MARKS_FROM={p1:"2027-03-13",p2:"2027-03-13"};
 export const RW={from:"2026-11-15",to:"2027-03-31",dayPts:100,grades:["A+","A","B+","B","C"],gradePts:{"A+":1500,"A":1000,"B+":600,"B":400,"C":0},
   tiers:{1:{pts:80000,bs:1,friends:4},2:{pts:50000,bs:2},3:{pts:30000},4:{pts:35000},5:{pts:12000},6:{pts:5000},7:{pts:2000}},
   sheets:[{k:"pa2",t:"PA-2 (Nov–Dec 2026)"},{k:"final",t:"Final report card (March 2027)"}],
@@ -209,7 +212,7 @@ export const REWARDS=[
 /* Dad (from 16 Nov 2026): no islands or points; two goals only: Duolingo every day + an average of DAD_STEPS_AVG steps a day */
 export const DAD_STEPS_AVG=7000, DAD_RULE_FROM="2026-11-16";
 /* "What's new" pop-up: shown once per device for each new version */
-export const APP_VERSION="2.23";
+export const APP_VERSION="2.24";
 /* app activity for Dad's corner (v1.92): days shown, first day recorded, gap that starts a new visit */
 export const ACT_DAYS=7,ACT_FROM="2026-11-24",ACT_GAP=5*60*1000;
 export const CELLS_PER_HIVE=20, DAY_CAP=20, STING_AT=3, SLEEP_FROM=22, SLEEP_TO=6, VAULT_HOUR=21;

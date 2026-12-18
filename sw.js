@@ -6,7 +6,7 @@
    - Icons and the manifest: network first, saved copy when offline.
    - Everything else (the family's hive): straight to the network. Nothing from the hive is ever saved here.
    The app asks no other site for anything. */
-const V = "4e8d46f48d";
+const V = "10a0ef40d9";
 const CACHE = "acadabee-" + V;
 const q = "?v=" + V;
 const CORE = ["./", "config.js" + q, "vendor/supabase.js" + q, "vendor/react.production.min.js" + q, "vendor/react-dom.production.min.js" + q,
