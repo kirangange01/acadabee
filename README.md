@@ -28,7 +28,7 @@ SHA-256 fingerprint of the key the app is signed with:
                "sha256_cert_fingerprints": ["<fingerprint of the signing key>"] } }]
 ```
 
-- On `kirangange01.github.io` the root belongs to a repository named `kirangange01.github.io`; the file goes there.
+- On `kirangange01.github.io` the root belongs to a repository named `kirangange01.github.io`; the file is there (since 18 Dec 2026), next to an empty `.nojekyll` file. Without `.nojekyll`, GitHub Pages leaves out folders whose names start with a dot.
 - On `acadabee.com` the root is the site itself; the file goes into the main branch as `.well-known/assetlinks.json`.
 - For an app installed from Google Play, the fingerprint is the one Google Play shows under App signing.
 
