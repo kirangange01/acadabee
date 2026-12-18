@@ -62,6 +62,9 @@ const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
   if (!banned.length) check('privacy: the names list was given (set AB_BANNED)', false, 'AB_BANNED is empty');
   else { const hits = []; for (const f of files) { let t; try { t = fs.readFileSync(path.join(ROOT, f)); } catch (e) { continue; } const s = t.toString('utf8').toLowerCase(), s2 = t.toString('latin1').toLowerCase(); banned.forEach((w, i) => { if (s.includes(w.toLowerCase()) || s2.includes(w.toLowerCase())) hits.push(f + ' (name ' + (i + 1) + ')'); }); if (banned.some(w => f.toLowerCase().includes(w.toLowerCase()))) hits.push('file name ' + f); }
     check('privacy: none of the ' + banned.length + ' family names appears in the ' + files.length + ' public files or their names', hits.length === 0, hits.slice(0, 8)); }
+  /* commit messages are public too: check every commit that is not pushed yet (or the last one, when the branch has no upstream) */
+  let msgs = ''; try { msgs = cp.execFileSync('git', ['-C', ROOT, 'log', '--format=%s%n%b', '@{upstream}..HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { try { msgs = cp.execFileSync('git', ['-C', ROOT, 'log', '-1', '--format=%s%n%b'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e2) { msgs = ''; } }
+  check('privacy: no family name in the message of any commit that is not pushed yet', banned.length > 0 && !banned.some(w => msgs.toLowerCase().includes(w.toLowerCase())));
   check('privacy: names are only ever tokens in the content', /\{Z\}/.test(rd('acadabee-data.js')) && /\{R\}/.test(rd('acadabee-data.js')));
   /* no secrets: only the publishable key may be in config.js */
   const cfg = rd('config.js'); const mine = files.filter(f => !f.startsWith('vendor/')).map(f => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } }).join('\n'); /* vendor/ is the Supabase and React libraries, unchanged */
