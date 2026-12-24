@@ -72,7 +72,9 @@ function start({ port, root, mode = 'local', extra = {}, prefix = '/' }) {
     const f = path.join(root, p);
     if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end('not found'); }
     if (srv.offline) { res.destroy(); return; }
-    res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream', 'cache-control': 'no-cache' }); fs.createReadStream(f).pipe(res);
+    /* srv.slow = { '/studio.html': 5000 } answers that file after so many milliseconds: a slow connection */
+    const serve = () => { res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream', 'cache-control': 'no-cache' }); fs.createReadStream(f).pipe(res); };
+    const lag = srv.slow && srv.slow[p]; if (lag) setTimeout(serve, lag); else serve();
   });
   return new Promise(r => srv.listen(port, '127.0.0.1', () => r({ srv, db, url: 'http://127.0.0.1:' + port + prefix, close: () => new Promise(c => srv.close(c)) })));
 }
