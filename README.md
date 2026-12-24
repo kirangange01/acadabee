@@ -9,6 +9,7 @@ A daily learning game made by kids, for kids. This folder is the website (GitHub
 - `manifest.webmanifest`, `icon-*.png`: what a phone needs to put the app on the home screen.
 - `school.html`, `school.js`: the School board (homework and notices from the class groups). Files live in the private Supabase storage folder `school/<family>/`; only Dad's account can add them.
 - `import.html`, `import.js`: receives the evening WhatsApp scan's items from web.whatsapp.com (postMessage) and saves them with Dad's sign-in.
+- `studio.html`, `studio.js`: the Website Studio, the founders' brief for AcadaBee's own website as 16 quick picks on a phone. A signed-in player's brief is saved as a note in the hive; without a sign-in it goes out by WhatsApp or copy.
 - `setup.sql`: run once in the Supabase SQL Editor. It creates the `hive` table with row-level security, so only the signed-in family account can read or change its rows.
 
 No names or personal details are stored in this code. Players are `p1`, `p2` and `dad`; names are typed once after the first sign-in and live only in the family's private hive.
